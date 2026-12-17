@@ -79,7 +79,7 @@ canvas{display:block}
 <div class="overlay" id="startOverlay">
   <div class="game-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
   <div class="game-title">⚜️ WORLD WAR 2037 ⚜️</div>
-  <div class="game-subtitle">نسخه باکیفیت با نور روز، سایه، ربات‌های مسلح و مدل تفنگ GLB با Fallback خودکار.</div>
+  <div class="game-subtitle">نسخه باکیفیت با نور روز، سایه، ربات واقعی GLB با انیمیشن، ماشین‌های دقیق و تفنگ واقعی.</div>
   <button class="btn" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>شروع نبرد</button>
   <div class="controls-info">
     <div class="ctrl-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="4" y1="12" x2="8" y2="12"/></svg><div><b>دسکتاپ</b>WASD حرکت، ماوس هدف، کلیک شلیک، R شارژ</div></div>
@@ -250,16 +250,6 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
-const sidewalkMat = new THREE.MeshLambertMaterial({ color: 0x5a6068 });
-function addSidewalk(x, z, w, d) {
-  const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), sidewalkMat);
-  s.position.set(x, 0.04, z);
-  s.receiveShadow = true;
-  scene.add(s);
-}
-[-28, 28].forEach(z => addSidewalk(0, z, WORLD * 2, 5));
-[-28, 28].forEach(x => addSidewalk(x, 0, 5, WORLD * 2));
-
 // ============================================================
 // ساختمان‌ها
 // ============================================================
@@ -360,64 +350,73 @@ createBuilding(0, -WORLD + 13, 22, 28, 22, 0x778593);
 createBuilding(0, WORLD - 13, 22, 28, 22, 0x877b70);
 
 // ============================================================
-// ماشین‌ها
+// ماشین‌های واقعی‌تر
 // ============================================================
 const carColors = [0xb63a2e, 0x2673a8, 0xd9b22c, 0x2c8f55, 0xd46a1f, 0xdfe3e8, 0x34465c, 0x8950a3];
 function createCar(x, z, rotY, color) {
   const g = new THREE.Group();
   const bodyMat = new THREE.MeshLambertMaterial({ color });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.85, 4.5), bodyMat);
-  body.position.y = 0.78; body.castShadow = true; body.receiveShadow = true; g.add(body);
+  const darkMat = new THREE.MeshLambertMaterial({ color: 0x1a2028 });
+  const glassMat = new THREE.MeshBasicMaterial({ color: 0x7bc8ff, transparent: true, opacity: 0.85 });
 
-  const hood = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.32, 1.2), bodyMat);
-  hood.position.set(0, 1.32, 1.4); hood.castShadow = true; g.add(hood);
+  // شاسی اصلی
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.72, 4.4), bodyMat);
+  body.position.y = 0.72; body.castShadow = true; body.receiveShadow = true; g.add(body);
 
-  const trunk = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.32, 1.0), bodyMat);
-  trunk.position.set(0, 1.32, -1.6); trunk.castShadow = true; g.add(trunk);
+  // کاپوت شیب‌دار جلو
+  const hood = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.25, 1.2), bodyMat);
+  hood.position.set(0, 1.15, 1.35); hood.rotation.x = 0.08; hood.castShadow = true; g.add(hood);
 
-  const cabin = new THREE.Mesh(
-    new THREE.BoxGeometry(1.95, 0.75, 2.1),
-    new THREE.MeshLambertMaterial({ color: 0x263240 })
-  );
-  cabin.position.set(0, 1.58, -0.1); cabin.castShadow = true; g.add(cabin);
+  // صندوق عقب
+  const trunk = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.22, 1.0), bodyMat);
+  trunk.position.set(0, 1.14, -1.55); trunk.castShadow = true; g.add(trunk);
 
-  const glassMat = new THREE.MeshBasicMaterial({ color: 0x7bc8ff });
-  const glassFront = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.55, 0.08), glassMat);
-  glassFront.position.set(0, 1.58, 0.97); g.add(glassFront);
-  const glassBack = glassFront.clone(); glassBack.position.z = -1.17; g.add(glassBack);
-  const glassSideL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 1.7), glassMat);
-  glassSideL.position.set(-1.0, 1.58, -0.1); g.add(glassSideL);
-  const glassSideR = glassSideL.clone(); glassSideR.position.x = 1.0; g.add(glassSideR);
+  // کابین با سقف شیب‌دار
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.72, 2.0), darkMat);
+  cabin.position.set(0, 1.45, -0.15); cabin.castShadow = true; g.add(cabin);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.08, 1.8), bodyMat);
+  roof.position.set(0, 1.82, -0.15); g.add(roof);
 
-  const wheelMat = new THREE.MeshLambertMaterial({ color: 0x111111 });
-  const rimMat = new THREE.MeshLambertMaterial({ color: 0xc0c6ce });
-  const wheelGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.36, 14);
-  const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.38, 12);
-  [[-1.1, -1.45], [1.1, -1.45], [-1.1, 1.45], [1.1, 1.45]].forEach(([wx, wz]) => {
+  // شیشه‌ها
+  const glassFront = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.52, 0.08), glassMat);
+  glassFront.position.set(0, 1.45, 0.86); glassFront.rotation.x = -0.35; g.add(glassFront);
+  const glassBack = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.48, 0.08), glassMat);
+  glassBack.position.set(0, 1.45, -1.16); glassBack.rotation.x = 0.3; g.add(glassBack);
+  const glassSideL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.48, 1.6), glassMat);
+  glassSideL.position.set(-0.96, 1.45, -0.15); g.add(glassSideL);
+  const glassSideR = glassSideL.clone(); glassSideR.position.x = 0.96; g.add(glassSideR);
+
+  // چرخ‌ها با رینگ
+  const wheelMat = new THREE.MeshLambertMaterial({ color: 0x0e0e0e });
+  const rimMat = new THREE.MeshLambertMaterial({ color: 0xc6ccd4 });
+  const wheelGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.38, 16);
+  const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.40, 12);
+  [[-1.08, -1.42], [1.08, -1.42], [-1.08, 1.42], [1.08, 1.42]].forEach(([wx, wz]) => {
     const w = new THREE.Mesh(wheelGeo, wheelMat);
     w.rotation.z = Math.PI / 2; w.position.set(wx, 0.46, wz); w.castShadow = true; g.add(w);
     const r = new THREE.Mesh(rimGeo, rimMat);
     r.rotation.z = Math.PI / 2; r.position.set(wx + Math.sign(wx) * 0.02, 0.46, wz); g.add(r);
   });
 
-  const headlightMat = new THREE.MeshBasicMaterial({ color: 0xfff7c0 });
+  // چراغ‌ها و سپرها
+  const headMat = new THREE.MeshBasicMaterial({ color: 0xfff7c0 });
   const tailMat = new THREE.MeshBasicMaterial({ color: 0xff3b3b });
-  const hl1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.25, 0.1), headlightMat);
-  hl1.position.set(-0.7, 0.92, 2.26); g.add(hl1);
-  const hl2 = hl1.clone(); hl2.position.x = 0.7; g.add(hl2);
-  const tl1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.25, 0.1), tailMat);
-  tl1.position.set(-0.7, 0.92, -2.26); g.add(tl1);
-  const tl2 = tl1.clone(); tl2.position.x = 0.7; g.add(tl2);
-
+  const hl1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, 0.08), headMat);
+  hl1.position.set(-0.68, 0.9, 2.22); g.add(hl1);
+  const hl2 = hl1.clone(); hl2.position.x = 0.68; g.add(hl2);
+  const tl1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, 0.08), tailMat);
+  tl1.position.set(-0.68, 0.9, -2.22); g.add(tl1);
+  const tl2 = tl1.clone(); tl2.position.x = 0.68; g.add(tl2);
   const bumperMat = new THREE.MeshLambertMaterial({ color: 0x333a44 });
-  const fb = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.25, 0.2), bumperMat);
-  fb.position.set(0, 0.46, 2.3); g.add(fb);
-  const bb = fb.clone(); bb.position.z = -2.3; g.add(bb);
+  const fb = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.22, 0.2), bumperMat);
+  fb.position.set(0, 0.45, 2.25); g.add(fb);
+  const bb = fb.clone(); bb.position.z = -2.25; g.add(bb);
 
+  // آینه
   const mirrorMat = new THREE.MeshLambertMaterial({ color: 0x2a2f38 });
-  const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.15, 0.3), mirrorMat);
-  m1.position.set(-1.22, 1.62, 0.7); g.add(m1);
-  const m2 = m1.clone(); m2.position.x = 1.22; g.add(m2);
+  const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.13, 0.26), mirrorMat);
+  m1.position.set(-1.18, 1.55, 0.65); g.add(m1);
+  const m2 = m1.clone(); m2.position.x = 1.18; g.add(m2);
 
   g.position.set(x, 0, z); g.rotation.y = rotY;
   scene.add(g);
@@ -486,14 +485,15 @@ for (let i = -5; i <= 5; i++) {
 }
 
 // ============================================================
-// بارگذاری مدل GLB ربات
+// بارگذاری مدل GLB ربات (با انیمیشن)
 // ============================================================
 let enemyModel = null;
+let enemyClips = [];
 let modelStatus = "loading";
 const MODEL_URLS = [
+  "./robot.glb",
   "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
-  "https://threejs.org/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
-  "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+  "https://threejs.org/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
 ];
 
 function loadEnemyModel() {
@@ -516,7 +516,7 @@ function loadEnemyModel() {
         const box = new THREE.Box3().setFromObject(gltf.scene);
         const size = new THREE.Vector3();
         box.getSize(size);
-        const targetH = 3.2;
+        const targetH = 2.8;
         const s = size.y > 0 ? targetH / size.y : 1;
         gltf.scene.scale.set(s, s, s);
         const box2 = new THREE.Box3().setFromObject(gltf.scene);
@@ -532,6 +532,7 @@ function loadEnemyModel() {
           }
         });
         enemyModel = gltf.scene;
+        enemyClips = gltf.animations || [];
         modelStatus = "GLB";
         updateModelStatus();
       },
@@ -547,12 +548,12 @@ function updateModelStatus() {
 }
 
 // ============================================================
-// بارگذاری مدل GLB تفنگ
+// بارگذاری مدل GLB تفنگ (بدون کامیون!)
 // ============================================================
 let gunModelStatus = "loading";
 const GUN_MODEL_URLS = [
-  "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/models/gltf/Gun/Gun.glb",
-  "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb"
+  "./gun.glb",
+  "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/models/gltf/Gun/Gun.glb"
 ];
 
 function loadGunModel() {
@@ -734,11 +735,14 @@ class Enemy {
       this.armRGroup = new THREE.Object3D();
       this.legLGroup = new THREE.Object3D();
       this.legRGroup = new THREE.Object3D();
-      this.armLGroup.position.set(0, 2.3, 0);
-      this.armRGroup.position.set(0, 2.3, 0);
-      this.legLGroup.position.set(0, 1.1, 0);
-      this.legRGroup.position.set(0, 1.1, 0);
       this.group.add(this.armLGroup, this.armRGroup, this.legLGroup, this.legRGroup);
+
+      if (enemyClips && enemyClips.length > 0) {
+        this.mixer = new THREE.AnimationMixer(clone);
+        const walkClip = enemyClips.find(c => c.name.toLowerCase().includes("walk")) || enemyClips[0];
+        this.action = this.mixer.clipAction(walkClip);
+        this.action.play();
+      }
     } else {
       this.torso = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.2, 0.75), robotMat);
       this.torso.position.y = 2.0; this.torso.castShadow = true; this.group.add(this.torso);
@@ -822,6 +826,7 @@ class Enemy {
 
   update(dt) {
     if (this.dead) return;
+    if (this.mixer) this.mixer.update(dt);
     if (this.flash > 0) {
       this.flash -= dt;
       if (this.flash <= 0 && this.torso && this.torso.material) {
@@ -839,10 +844,12 @@ class Enemy {
       this.group.position.addScaledVector(dir, this.speed * dt);
       this.walkPhase += dt * 8;
       const sw = Math.sin(this.walkPhase) * 0.55;
-      this.legLGroup.rotation.x = sw;
-      this.legRGroup.rotation.x = -sw;
-      this.armLGroup.rotation.x = -sw * 0.6;
-      this.armRGroup.rotation.x = sw * 0.3;
+      if (!this.mixer) {
+        this.legLGroup.rotation.x = sw;
+        this.legRGroup.rotation.x = -sw;
+        this.armLGroup.rotation.x = -sw * 0.6;
+        this.armRGroup.rotation.x = sw * 0.3;
+      }
 
       for (const o of obstacles) {
         const dx = this.group.position.x - o.x;
@@ -855,9 +862,11 @@ class Enemy {
         }
       }
     } else {
-      this.legLGroup.rotation.x *= 0.85;
-      this.legRGroup.rotation.x *= 0.85;
-      this.armLGroup.rotation.x *= 0.85;
+      if (!this.mixer) {
+        this.legLGroup.rotation.x *= 0.85;
+        this.legRGroup.rotation.x *= 0.85;
+        this.armLGroup.rotation.x *= 0.85;
+      }
       this.attackCooldown -= dt;
       if (this.attackCooldown <= 0) { this.attackCooldown = 0.8; damagePlayer(6); }
     }
@@ -1370,4 +1379,4 @@ animate();
 document.addEventListener('contextmenu', e => e.preventDefault());
 </script>
 </body>
-    </html>
+</html>

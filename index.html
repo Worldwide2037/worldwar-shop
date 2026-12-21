@@ -26,7 +26,8 @@ canvas{display:block}
 #scorePanel{right:12px;top:calc(12px + env(safe-area-inset-top))}
 #modelPanel{left:12px;top:calc(66px + env(safe-area-inset-top))}
 #gunPanel{left:12px;top:calc(108px + env(safe-area-inset-top))}
-#tunerToggleBtn{left:12px;top:calc(150px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;border-color:rgba(96,180,255,.35);color:#7cc4ff;font-weight:700}
+#heliPanel{left:12px;top:calc(150px + env(safe-area-inset-top))}
+#tunerToggleBtn{left:12px;top:calc(192px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;border-color:rgba(96,180,255,.35);color:#7cc4ff;font-weight:700}
 #tunerToggleBtn:hover{background:rgba(24,42,70,.9)}
 #zoneBanner{left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);color:#93c5fd;font-weight:700;display:none;gap:10px}
 #zoneBanner.on{display:flex}
@@ -105,6 +106,7 @@ canvas{display:block}
   <div class="hud-panel" id="scorePanel"><span class="hud-label">SCORE</span><span class="hud-val" id="scoreVal">0</span><span class="hud-label" style="margin-left:6px">WAVE</span><span class="hud-val" id="waveVal">1</span></div>
   <div class="hud-panel" id="modelPanel"><span class="hud-label" id="modelStatus">Robot: loading</span></div>
   <div class="hud-panel" id="gunPanel"><span class="hud-label" id="gunStatus">Gun: loading</span></div>
+  <div class="hud-panel" id="heliPanel"><span class="hud-label" id="heliStatus">Heli: loading</span></div>
   <button class="hud-panel" id="tunerToggleBtn" type="button">Gun Tuner (F2)</button>
   <div class="hud-panel" id="ammoPanel"><span class="hud-label">AMMO</span><span class="hud-val" id="ammoVal">30 / 30</span><span class="hud-label" id="reloadHint" style="color:#fbbf24;display:none">RELOAD</span></div>
   <canvas id="minimap" width="208" height="208"></canvas>
@@ -159,7 +161,7 @@ canvas{display:block}
 <div class="overlay" id="startOverlay">
   <div class="game-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
   <div class="game-title">⚜️ WORLD WAR 2037 ⚜️</div>
-  <div class="game-subtitle">فروشگاه اسلحه امن در محل اسپاون، پارک بزرگ سرسبز، فرودگاه با باند و جت، پادگان نظامی، خیابان‌کشی منظم و ماشین‌های مدرن.</div>
+  <div class="game-subtitle">فروشگاه اسلحه امن در محل اسپاون، پارک بزرگ سرسبز، فرودگاه با هلیکوپتر GLB، پادگان نظامی، خیابان‌کشی منظم و ماشین‌های مدرن.</div>
   <button class="btn" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>شروع نبرد</button>
   <div class="controls-info">
     <div class="ctrl-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="4" y1="12" x2="8" y2="12"/></svg><div><b>دسکتاپ</b>WASD حرکت، E فروشگاه، راست‌کلیک زوم، R شارژ، F2 تنظیم</div></div>
@@ -178,6 +180,7 @@ canvas{display:block}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x7eb6e8);
@@ -246,7 +249,6 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
 scene.add(ground);
 
-// خیابان‌کشی منظم (بلوار شمالی-جنوبی و شرقی-غربی با خط‌کشی و جدول)
 function createRoads() {
   const asphalt = new THREE.MeshLambertMaterial({ color: 0x262b33 });
   const lineMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
@@ -259,7 +261,6 @@ function createRoads() {
   const roadNS = new THREE.Mesh(new THREE.PlaneGeometry(18, WORLD * 2), asphalt);
   roadNS.rotation.x = -Math.PI / 2; roadNS.position.set(0, 0.035, 0); roadNS.receiveShadow = true; scene.add(roadNS);
 
-  // پیاده‌رو/جدول کنار بلوار
   [-10.2, 10.2].forEach(offset => {
     const swEW = new THREE.Mesh(new THREE.BoxGeometry(WORLD * 2, 0.14, 2.2), sidewalkMat);
     swEW.position.set(0, 0.05, offset); swEW.receiveShadow = true; scene.add(swEW);
@@ -267,7 +268,6 @@ function createRoads() {
     swNS.position.set(offset, 0.05, 0); swNS.receiveShadow = true; scene.add(swNS);
   });
 
-  // خط‌کشی وسط خیابان‌ها
   for (let x = -WORLD + 12; x < WORLD - 12; x += 14) {
     if (Math.abs(x) < 12) continue;
     const d = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.45), lineMat);
@@ -279,7 +279,6 @@ function createRoads() {
     d.rotation.x = -Math.PI / 2; d.position.set(0, 0.05, z); scene.add(d);
   }
 
-  // خط عابر پیاده تقاطع مرکزی
   for (let i = -3; i <= 3; i++) {
     const c1 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 4.2), whiteMat);
     c1.rotation.x = -Math.PI / 2; c1.position.set(i * 2.2, 0.055, -11.5); scene.add(c1);
@@ -288,7 +287,6 @@ function createRoads() {
 }
 createRoads();
 
-// فروشگاه اسلحه دقیقاً اول مپ / روبه‌روی اسپاون (منطقه امن در برابر تیر)
 const gunShop = { x: 0, z: -22, w: 16.8, h: 7.0, d: 15.6, doorHalfW: 3.2 };
 function createGunShop() {
   const { x: cx, z: cz, w, h, d, doorHalfW } = gunShop;
@@ -382,7 +380,6 @@ function createGunShop() {
 }
 createGunShop();
 
-// پارک بزرگ و سرسبز (38x34)
 const parkZone = { x: -48, z: -34, w: 38, d: 34 };
 let fountainRing = null;
 function createPark() {
@@ -443,8 +440,17 @@ function createPark() {
 }
 createPark();
 
-// فرودگاه بزرگ (AIRPORT) با باند پرواز، برج مراقبت، آشیانه و جت
 const airportZone = { x: 115, z: -20, w: 96, d: 130 };
+let heliStatus = 'Fallback';
+let heliRotor = null;
+let heliMixer = null;
+let fallbackRotor = null;
+
+function updateHeliStatus() {
+  const el = document.getElementById('heliStatus');
+  if (el) el.textContent = 'Heli: ' + heliStatus;
+}
+
 function createAirport() {
   const { x: cx, z: cz, w, d } = airportZone;
   const tarmac = new THREE.MeshLambertMaterial({ color: 0x334155 });
@@ -467,32 +473,86 @@ function createAirport() {
     const l2 = l1.clone(); l2.position.x = cx + 24.8; scene.add(l2);
   }
 
-  // برج مراقبت
   const tower = new THREE.Mesh(new THREE.BoxGeometry(6, 20, 6), towerMat);
   tower.position.set(cx - 28, 10, cz - 18); tower.castShadow = true; scene.add(tower);
   const deck = new THREE.Mesh(new THREE.BoxGeometry(9.5, 3.6, 9.5), new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.72 }));
   deck.position.set(cx - 28, 21.8, cz - 18); scene.add(deck);
   obstacles.push({ x: cx - 28, z: cz - 18, halfW: 3.4, halfD: 3.4 });
 
-  // آشیانه هواپیما
   const hangar = new THREE.Mesh(new THREE.BoxGeometry(24, 10.5, 30), hangarMat);
   hangar.position.set(cx - 24, 5.25, cz + 26); hangar.castShadow = true; scene.add(hangar);
   obstacles.push({ x: cx - 24, z: cz + 26, halfW: 12, halfD: 15 });
 
-  // جت پارک‌شده
-  const jet = new THREE.Group();
-  const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.35, 13, 12), new THREE.MeshLambertMaterial({ color: 0xe2e8f0 }));
-  fuselage.rotation.x = Math.PI / 2; fuselage.position.y = 2.0; jet.add(fuselage);
-  const wings = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.28, 3.0), new THREE.MeshLambertMaterial({ color: 0x64748b }));
-  wings.position.set(0, 1.9, -0.5); jet.add(wings);
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.2, 2.2), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
-  tail.position.set(0, 3.4, -5.6); jet.add(tail);
-  jet.position.set(cx + 12, 0, cz - 10); scene.add(jet);
-  obstacles.push({ x: cx + 12, z: cz - 10, halfW: 5.5, halfD: 6.5 });
+  // هلیکوپتر فرودگاه (مدل GLB با Fallback)
+  const airportHeliGroup = new THREE.Group();
+  airportHeliGroup.position.set(cx - 10, 0, cz - 10);
+  scene.add(airportHeliGroup);
+  obstacles.push({ x: airportHeliGroup.position.x, z: airportHeliGroup.position.z, halfW: 4.5, halfD: 6.2 });
+
+  const fallbackHeli = new THREE.Group();
+  const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.35, 11, 12), new THREE.MeshLambertMaterial({ color: 0x334155 }));
+  fuselage.rotation.x = Math.PI / 2; fuselage.position.y = 2.0; fallbackHeli.add(fuselage);
+  const wings = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.28, 2.6), new THREE.MeshLambertMaterial({ color: 0x64748b }));
+  wings.position.set(0, 1.9, -0.5); fallbackHeli.add(wings);
+  fallbackRotor = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.16, 0.45), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+  fallbackRotor.position.set(0, 3.35, 0); fallbackHeli.add(fallbackRotor);
+  airportHeliGroup.add(fallbackHeli);
+
+  updateHeliStatus();
+  if (typeof THREE.GLTFLoader === 'function') {
+    const HELI_URL = 'https://github.com/Worldwide2037/worldwar-shop/raw/refs/heads/main/helicopter-9d1986.glb';
+    const gltfLoader = new THREE.GLTFLoader();
+    heliStatus = 'Loading...';
+    updateHeliStatus();
+
+    gltfLoader.load(
+      HELI_URL,
+      gltf => {
+        airportHeliGroup.remove(fallbackHeli);
+        fallbackRotor = null;
+
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        model.scale.multiplyScalar(11.5 / maxDim);
+
+        box.setFromObject(model);
+        model.position.y -= box.min.y;
+
+        model.traverse(o => {
+          if (o.isMesh) {
+            o.castShadow = true;
+            o.receiveShadow = true;
+          }
+          const n = (o.name || '').toLowerCase();
+          if (!heliRotor && (n.includes('rotor') || n.includes('blade') || n.includes('prop'))) {
+            heliRotor = o;
+          }
+        });
+
+        airportHeliGroup.add(model);
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          heliMixer = new THREE.AnimationMixer(model);
+          gltf.animations.forEach(clip => heliMixer.clipAction(clip).play());
+        }
+
+        heliStatus = 'GLB Loaded';
+        updateHeliStatus();
+      },
+      undefined,
+      err => {
+        console.error('Helicopter GLB error:', err);
+        heliStatus = 'Fallback';
+        updateHeliStatus();
+      }
+    );
+  }
 }
 createAirport();
 
-// پادگان نظامی (MILITARY BASE)
 const baseZone = { x: -102, z: 72, w: 68, d: 62 };
 function createMilitaryBase() {
   const { x: cx, z: cz, w, d } = baseZone;
@@ -504,7 +564,6 @@ function createMilitaryBase() {
   const yard = new THREE.Mesh(new THREE.PlaneGeometry(w, d), yardMat);
   yard.rotation.x = -Math.PI / 2; yard.position.set(cx, 0.04, cz); yard.receiveShadow = true; scene.add(yard);
 
-  // دیوارهای دور پادگان با دروازه باز سمت راست
   const wallH = 3.2;
   const north = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, 0.9), wallMat); north.position.set(cx, wallH/2, cz - d/2); scene.add(north);
   obstacles.push({ x: cx, z: cz - d/2, halfW: w/2, halfD: 0.6 });
@@ -513,19 +572,16 @@ function createMilitaryBase() {
   const west = new THREE.Mesh(new THREE.BoxGeometry(0.9, wallH, d), wallMat); west.position.set(cx - w/2, wallH/2, cz); scene.add(west);
   obstacles.push({ x: cx - w/2, z: cz, halfW: 0.6, halfD: d/2 });
 
-  // سوله‌های نظامی
   [[-16, -12], [14, -12], [-16, 12]].forEach(([bx, bz]) => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 10), tentMat);
     b.position.set(cx + bx, 2.6, cz + bz); b.castShadow = true; scene.add(b);
     obstacles.push({ x: cx + bx, z: cz + bz, halfW: 8, halfD: 5 });
   });
 
-  // برجک نگهبانی
   const wt = new THREE.Mesh(new THREE.BoxGeometry(4.2, 9.5, 4.2), wallMat);
   wt.position.set(cx + w/2 - 3, 4.75, cz - d/2 + 3); scene.add(wt);
   obstacles.push({ x: cx + w/2 - 3, z: cz - d/2 + 3, halfW: 2.2, halfD: 2.2 });
 
-  // تانک داخل پادگان
   const tank = new THREE.Group();
   const hull = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.3, 5.4), tankMat); hull.position.y = 0.85; tank.add(hull);
   const turret = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.95, 2.3), tankMat); turret.position.set(0, 1.9, 0); tank.add(turret);
@@ -1050,6 +1106,9 @@ function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
   if (fountainRing) fountainRing.rotation.z += dt * 1.4;
+  if (heliMixer) heliMixer.update(dt);
+  if (heliRotor) heliRotor.rotation.y += dt * 14;
+  else if (fallbackRotor) fallbackRotor.rotation.y += dt * 14;
   if (shootCooldown > 0) shootCooldown -= dt;
   if (gameRunning && !$('shopModal').classList.contains('open')) { updatePlayer(dt); updateEnemies(dt); updateBullets(dt); }
   if (++frame % 2 === 0) drawMinimap();
@@ -1061,7 +1120,7 @@ function startGame() {
   score = 0; kills = 0; wave = 1; player.health = 100;
   player.pos.set(0, 1.75, -2); player.yaw = 0; player.pitch = 0;
   player.maxAmmo = 30; player.ammo = 30; player.damage = 28; player.dmgLevel = 1; player.reloading = false;
-  setADS(false); toggleShop(false); updateHUD(); updateModelStatus(); updateGunStatus();
+  setADS(false); toggleShop(false); updateHUD(); updateModelStatus(); updateGunStatus(); updateHeliStatus();
   enemies.forEach(e => scene.remove(e.group)); enemies.length = 0;
   enemyBullets.forEach(b => scene.remove(b)); enemyBullets.length = 0;
   gameRunning = true; isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || innerWidth < 800;

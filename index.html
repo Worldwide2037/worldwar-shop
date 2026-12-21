@@ -31,13 +31,15 @@ canvas{display:block}
 #zoneBanner{left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);color:#93c5fd;font-weight:700;display:none;gap:10px}
 #zoneBanner.on{display:flex}
 #zoneBanner.park{color:#6ee7b7;border-color:rgba(52,211,153,.45)}
+#zoneBanner.airport{color:#fde047;border-color:rgba(250,204,21,.45)}
+#zoneBanner.base{color:#fdba74;border-color:rgba(251,146,60,.45)}
 #ammoPanel{left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%)}
 .hud-label{color:#b8c8e0;font-size:10px;font-weight:600}
 .hud-val{font-weight:700;font-size:15px;color:#7cc4ff}
 #healthBarWrap{width:86px;height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
 #healthBar{height:100%;width:100%;background:linear-gradient(90deg,#34d399,#22d3ee);transition:width .2s}
 #ammoVal.low{color:#ff6b6b}
-#minimap{position:absolute;right:12px;top:calc(66px + env(safe-area-inset-top));width:96px;height:96px;border-radius:12px;background:rgba(10,18,30,.75);border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#minimap{position:absolute;right:12px;top:calc(66px + env(safe-area-inset-top));width:104px;height:104px;border-radius:12px;background:rgba(10,18,30,.75);border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 16px rgba(0,0,0,.35)}
 
 #shopModal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);z-index:42;display:none;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:rgba(8,16,30,.94);border:1px solid rgba(56,189,248,.45);color:#e2ecfa;backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #shopModal.open{display:flex}
@@ -64,7 +66,7 @@ canvas{display:block}
 .game-logo{width:68px;height:68px;border-radius:18px;background:linear-gradient(135deg,#2563eb,#1d4ed8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 38px rgba(37,99,235,.6)}
 .game-logo svg{width:36px;height:36px}
 .game-title{font-size:28px;font-weight:800;text-align:center;background:linear-gradient(135deg,#dbeafe,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
-.game-subtitle{color:#a8bbd8;font-size:13px;text-align:center;line-height:1.8;max-width:440px}
+.game-subtitle{color:#a8bbd8;font-size:13px;text-align:center;line-height:1.8;max-width:460px}
 .btn{padding:13px 42px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#1e40af);border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 22px rgba(37,99,235,.55);display:flex;align-items:center;gap:9px}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:18px;height:18px}
@@ -89,7 +91,7 @@ canvas{display:block}
 #adsBtn.active{background:rgba(37,99,235,.9);color:#fff;border-color:#93c5fd}
 #shopBtnMobile{position:absolute;bottom:calc(194px + env(safe-area-inset-bottom));right:34px;width:56px;height:56px;border-radius:50%;background:rgba(2,132,199,.9);border:1.5px solid rgba(125,211,252,.7);display:none;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;pointer-events:auto;touch-action:none}
 #shopBtnMobile.on{display:flex}
-@media(max-width:768px){.game-title{font-size:21px}.controls-info{grid-template-columns:1fr}#minimap{width:78px;height:78px}}
+@media(max-width:768px){.game-title{font-size:21px}.controls-info{grid-template-columns:1fr}#minimap{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -98,14 +100,14 @@ canvas{display:block}
 
 <div id="hud">
   <div id="crosshair"><div class="ring"></div><div class="dot"></div></div>
-  <div class="hud-panel" id="zoneBanner">GUN SHOP — Press E to Buy</div>
+  <div class="hud-panel" id="zoneBanner">GUN SHOP — Safe Zone (E)</div>
   <div class="hud-panel" id="healthPanel"><span class="hud-label">HP</span><span class="hud-val" id="healthVal">100</span><div id="healthBarWrap"><div id="healthBar"></div></div></div>
   <div class="hud-panel" id="scorePanel"><span class="hud-label">SCORE</span><span class="hud-val" id="scoreVal">0</span><span class="hud-label" style="margin-left:6px">WAVE</span><span class="hud-val" id="waveVal">1</span></div>
   <div class="hud-panel" id="modelPanel"><span class="hud-label" id="modelStatus">Robot: loading</span></div>
   <div class="hud-panel" id="gunPanel"><span class="hud-label" id="gunStatus">Gun: loading</span></div>
   <button class="hud-panel" id="tunerToggleBtn" type="button">Gun Tuner (F2)</button>
   <div class="hud-panel" id="ammoPanel"><span class="hud-label">AMMO</span><span class="hud-val" id="ammoVal">30 / 30</span><span class="hud-label" id="reloadHint" style="color:#fbbf24;display:none">RELOAD</span></div>
-  <canvas id="minimap" width="192" height="192"></canvas>
+  <canvas id="minimap" width="208" height="208"></canvas>
 </div>
 
 <div id="shopModal">
@@ -157,7 +159,7 @@ canvas{display:block}
 <div class="overlay" id="startOverlay">
   <div class="game-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
   <div class="game-title">⚜️ WORLD WAR 2037 ⚜️</div>
-  <div class="game-subtitle">فروشگاه اسلحه، پارک بزرگ سرسبز، ماشین‌های مدرن‌تر، فیزیک برخورد روان و موج‌های متعادل دشمن.</div>
+  <div class="game-subtitle">فروشگاه اسلحه امن در محل اسپاون، پارک بزرگ سرسبز، فرودگاه با باند و جت، پادگان نظامی، خیابان‌کشی منظم و ماشین‌های مدرن.</div>
   <button class="btn" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>شروع نبرد</button>
   <div class="controls-info">
     <div class="ctrl-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="4" y1="12" x2="8" y2="12"/></svg><div><b>دسکتاپ</b>WASD حرکت، E فروشگاه، راست‌کلیک زوم، R شارژ، F2 تنظیم</div></div>
@@ -176,13 +178,12 @@ canvas{display:block}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x7eb6e8);
-scene.fog = new THREE.Fog(0xa9cdf0, 90, 310);
+scene.fog = new THREE.Fog(0xa9cdf0, 110, 390);
 
-const camera = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 500);
+const camera = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 600);
 camera.rotation.order = 'YXZ';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -204,20 +205,20 @@ scene.add(new THREE.AmbientLight(0xffffff, 0.48));
 scene.add(new THREE.HemisphereLight(0xd4ebff, 0x4a5568, 0.75));
 
 const sun = new THREE.DirectionalLight(0xfff4dc, 1.45);
-sun.position.set(70, 130, 50);
+sun.position.set(80, 150, 60);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
-sun.shadow.camera.left = -140; sun.shadow.camera.right = 140;
-sun.shadow.camera.top = 140; sun.shadow.camera.bottom = -140;
-sun.shadow.camera.near = 1; sun.shadow.camera.far = 360;
+sun.shadow.camera.left = -180; sun.shadow.camera.right = 180;
+sun.shadow.camera.top = 180; sun.shadow.camera.bottom = -180;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 420;
 sun.shadow.bias = -0.0005;
 scene.add(sun);
 
 const fill = new THREE.DirectionalLight(0x88aadd, 0.35);
-fill.position.set(-60, 45, -35);
+fill.position.set(-70, 50, -45);
 scene.add(fill);
 
-const skyGeo = new THREE.SphereGeometry(400, 24, 16);
+const skyGeo = new THREE.SphereGeometry(500, 24, 16);
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide,
   uniforms: {
@@ -231,51 +232,64 @@ const skyMat = new THREE.ShaderMaterial({
 });
 scene.add(new THREE.Mesh(skyGeo, skyMat));
 
-const sunSprite = new THREE.Mesh(new THREE.SphereGeometry(13, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfffbe0 }));
-sunSprite.position.set(150, 160, 95);
+const sunSprite = new THREE.Mesh(new THREE.SphereGeometry(14, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfffbe0 }));
+sunSprite.position.set(180, 180, 110);
 scene.add(sunSprite);
 
-const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.88 });
-for (let i = 0; i < 16; i++) {
-  const c = new THREE.Group();
-  const parts = 3 + Math.floor(Math.random() * 4);
-  for (let j = 0; j < parts; j++) {
-    const s = 2.5 + Math.random() * 3.2;
-    const m = new THREE.Mesh(new THREE.SphereGeometry(s, 8, 6), cloudMat);
-    m.position.set((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 6);
-    c.add(m);
-  }
-  const ang = Math.random() * Math.PI * 2;
-  const dist = 60 + Math.random() * 130;
-  c.position.set(Math.cos(ang) * dist, 75 + Math.random() * 45, Math.sin(ang) * dist);
-  scene.add(c);
-}
-
-const WORLD = 175;
+const WORLD = 215;
 const obstacles = [];
 
-const groundTex = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = 512;
-  const g = c.getContext('2d');
-  g.fillStyle = '#3b4048'; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 15000; i++) {
-    const v = 32 + Math.floor(Math.random() * 50);
-    g.fillStyle = `rgba(${v},${v+3},${v+6},0.35)`;
-    g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
-  }
-  g.fillStyle = 'rgba(250,245,220,0.92)';
-  for (let x = 10; x < 512; x += 80) g.fillRect(x, 248, 48, 14);
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(17, 17); t.anisotropy = 4;
-  return t;
-})();
-
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD * 2, WORLD * 2), new THREE.MeshLambertMaterial({ map: groundTex }));
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(WORLD * 2, WORLD * 2),
+  new THREE.MeshLambertMaterial({ color: 0x4b5563 })
+);
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
 scene.add(ground);
 
-// فروشگاه اسلحه پیشرفته (GUN SHOP)
-const gunShop = { x: 34, z: -26, w: 16.4, h: 7.0, d: 16.0, doorHalfW: 3.1 };
+// خیابان‌کشی منظم (بلوار شمالی-جنوبی و شرقی-غربی با خط‌کشی و جدول)
+function createRoads() {
+  const asphalt = new THREE.MeshLambertMaterial({ color: 0x262b33 });
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+  const whiteMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
+  const sidewalkMat = new THREE.MeshLambertMaterial({ color: 0x9ca3af });
+
+  const roadEW = new THREE.Mesh(new THREE.PlaneGeometry(WORLD * 2, 18), asphalt);
+  roadEW.rotation.x = -Math.PI / 2; roadEW.position.set(0, 0.03, 0); roadEW.receiveShadow = true; scene.add(roadEW);
+
+  const roadNS = new THREE.Mesh(new THREE.PlaneGeometry(18, WORLD * 2), asphalt);
+  roadNS.rotation.x = -Math.PI / 2; roadNS.position.set(0, 0.035, 0); roadNS.receiveShadow = true; scene.add(roadNS);
+
+  // پیاده‌رو/جدول کنار بلوار
+  [-10.2, 10.2].forEach(offset => {
+    const swEW = new THREE.Mesh(new THREE.BoxGeometry(WORLD * 2, 0.14, 2.2), sidewalkMat);
+    swEW.position.set(0, 0.05, offset); swEW.receiveShadow = true; scene.add(swEW);
+    const swNS = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, WORLD * 2), sidewalkMat);
+    swNS.position.set(offset, 0.05, 0); swNS.receiveShadow = true; scene.add(swNS);
+  });
+
+  // خط‌کشی وسط خیابان‌ها
+  for (let x = -WORLD + 12; x < WORLD - 12; x += 14) {
+    if (Math.abs(x) < 12) continue;
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.45), lineMat);
+    d.rotation.x = -Math.PI / 2; d.position.set(x, 0.05, 0); scene.add(d);
+  }
+  for (let z = -WORLD + 12; z < WORLD - 12; z += 14) {
+    if (Math.abs(z) < 12) continue;
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 6.5), lineMat);
+    d.rotation.x = -Math.PI / 2; d.position.set(0, 0.05, z); scene.add(d);
+  }
+
+  // خط عابر پیاده تقاطع مرکزی
+  for (let i = -3; i <= 3; i++) {
+    const c1 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 4.2), whiteMat);
+    c1.rotation.x = -Math.PI / 2; c1.position.set(i * 2.2, 0.055, -11.5); scene.add(c1);
+    const c2 = c1.clone(); c2.position.z = 11.5; scene.add(c2);
+  }
+}
+createRoads();
+
+// فروشگاه اسلحه دقیقاً اول مپ / روبه‌روی اسپاون (منطقه امن در برابر تیر)
+const gunShop = { x: 0, z: -22, w: 16.8, h: 7.0, d: 15.6, doorHalfW: 3.2 };
 function createGunShop() {
   const { x: cx, z: cz, w, h, d, doorHalfW } = gunShop;
   const wallThick = 0.75;
@@ -289,13 +303,13 @@ function createGunShop() {
   const neonAmber = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, d), floorMat);
-  floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.05, cz); floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.06, cz); floor.receiveShadow = true; scene.add(floor);
 
-  const apron = new THREE.Mesh(new THREE.PlaneGeometry(doorHalfW * 2.5, 5.5), new THREE.MeshLambertMaterial({ color: 0x263142 }));
-  apron.rotation.x = -Math.PI / 2; apron.position.set(cx, 0.04, cz + d / 2 + 2.5); apron.receiveShadow = true; scene.add(apron);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(doorHalfW * 2.6, 6.2), new THREE.MeshLambertMaterial({ color: 0x263142 }));
+  apron.rotation.x = -Math.PI / 2; apron.position.set(cx, 0.05, cz + d / 2 + 3.0); apron.receiveShadow = true; scene.add(apron);
 
-  const railL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 5.2), neonBlue);
-  railL.position.set(cx - doorHalfW * 1.15, 0.06, cz + d / 2 + 2.5); scene.add(railL);
+  const railL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 5.8), neonBlue);
+  railL.position.set(cx - doorHalfW * 1.15, 0.08, cz + d / 2 + 2.8); scene.add(railL);
   const railR = railL.clone(); railR.position.x = cx + doorHalfW * 1.15; scene.add(railR);
 
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(w, h, wallThick), wallMat);
@@ -329,73 +343,51 @@ function createGunShop() {
   const canopy = new THREE.Mesh(new THREE.BoxGeometry(w + 2.0, 0.45, 3.2), armorMat);
   canopy.position.set(cx, h - 0.4, cz + d / 2 + 1.45); canopy.rotation.x = 0.08; canopy.castShadow = true; scene.add(canopy);
 
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorHalfW * 2 + 0.8, 1.35, wallThick + 0.4), armorMat);
-  lintel.position.set(cx, h - 0.68, cz + d / 2 + 0.15); scene.add(lintel);
-
   const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 1.6, 0.65, d + 1.6), trimMat);
   roof.position.set(cx, h + 0.35, cz); roof.castShadow = true; scene.add(roof);
 
   const signCanvas = document.createElement('canvas'); signCanvas.width = 1024; signCanvas.height = 220;
   const sg = signCanvas.getContext('2d');
-  const grad = sg.createLinearGradient(0, 0, 1024, 220);
-  grad.addColorStop(0, '#061326'); grad.addColorStop(0.5, '#0c2342'); grad.addColorStop(1, '#061326');
-  sg.fillStyle = grad; sg.fillRect(0, 0, 1024, 220);
+  sg.fillStyle = '#061326'; sg.fillRect(0, 0, 1024, 220);
   sg.strokeStyle = '#38bdf8'; sg.lineWidth = 12; sg.strokeRect(12, 12, 1000, 196);
-  sg.fillStyle = '#f59e0b'; sg.fillRect(36, 36, 14, 148); sg.fillRect(974, 36, 14, 148);
-  sg.shadowColor = '#38bdf8'; sg.shadowBlur = 24;
-  sg.fillStyle = '#f0f9ff'; sg.font = '900 96px sans-serif'; sg.textAlign = 'center'; sg.textBaseline = 'middle';
+  sg.fillStyle = '#f0f9ff'; sg.font = '900 92px sans-serif'; sg.textAlign = 'center'; sg.textBaseline = 'middle';
   sg.fillText('GUN SHOP', 512, 114);
   const signFrame = new THREE.Mesh(new THREE.BoxGeometry(9.8, 2.35, 0.35), shelfMat);
   signFrame.position.set(cx, h + 1.55, cz + d / 2 + 0.55); scene.add(signFrame);
   const signBoard = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 2.0), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) }));
   signBoard.position.set(cx, h + 1.55, cz + d / 2 + 0.74); scene.add(signBoard);
 
-  function buildEmptyShelf(sx, sy, sz, sw, sh, sd, levels = 4, faceSign = 1) {
+  function buildEmptyShelf(sx, sz, faceSign = 1) {
     const g = new THREE.Group();
-    const postGeo = new THREE.BoxGeometry(0.16, sh, 0.16);
-    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([px,pz]) => {
-      const p = new THREE.Mesh(postGeo, trimMat);
-      p.position.set(px * (sw/2 - 0.09), sh/2, pz * (sd/2 - 0.09)); g.add(p);
-    });
-    for (let i = 0; i < levels; i++) {
-      const board = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.14, sd), shelfMat);
-      board.position.y = 0.25 + i * ((sh - 0.35) / (levels - 1)); board.castShadow = true; board.receiveShadow = true; g.add(board);
+    for (let i = 0; i < 4; i++) {
+      const board = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 4.8), shelfMat);
+      board.position.y = 0.3 + i * 1.35; g.add(board);
     }
-    const led = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, sd * 0.92), neonBlue);
-    led.position.set(faceSign * (sw/2 - 0.04), sh - 0.08, 0); g.add(led);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(sd * 0.94, sh * 0.88), glassMat);
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.2), glassMat);
     glass.rotation.y = faceSign > 0 ? Math.PI / 2 : -Math.PI / 2;
-    glass.position.set(faceSign * (sw/2 + 0.04), sh * 0.5, 0); g.add(glass);
-    g.position.set(sx, sy, sz); scene.add(g);
+    glass.position.set(faceSign * 0.74, 2.3, 0); g.add(glass);
+    g.position.set(sx, 0, sz); scene.add(g);
+    obstacles.push({ x: sx, z: sz, halfW: 0.75, halfD: 2.4 });
   }
-
-  buildEmptyShelf(cx - w/2 + 1.4, 0, cz - 3.2, 1.4, 4.7, 4.8, 4, 1);
-  buildEmptyShelf(cx - w/2 + 1.4, 0, cz + 3.2, 1.4, 4.7, 4.8, 4, 1);
-  obstacles.push({ x: cx - w/2 + 1.4, z: cz - 3.2, halfW: 0.75, halfD: 2.4 });
-  obstacles.push({ x: cx - w/2 + 1.4, z: cz + 3.2, halfW: 0.75, halfD: 2.4 });
-
-  buildEmptyShelf(cx + w/2 - 1.4, 0, cz - 3.2, 1.4, 4.7, 4.8, 4, -1);
-  buildEmptyShelf(cx + w/2 - 1.4, 0, cz + 3.2, 1.4, 4.7, 4.8, 4, -1);
-  obstacles.push({ x: cx + w/2 - 1.4, z: cz - 3.2, halfW: 0.75, halfD: 2.4 });
-  obstacles.push({ x: cx + w/2 - 1.4, z: cz + 3.2, halfW: 0.75, halfD: 2.4 });
+  buildEmptyShelf(cx - w/2 + 1.4, cz - 3.2, 1);
+  buildEmptyShelf(cx - w/2 + 1.4, cz + 3.2, 1);
+  buildEmptyShelf(cx + w/2 - 1.4, cz - 3.2, -1);
+  buildEmptyShelf(cx + w/2 - 1.4, cz + 3.2, -1);
 
   const counter = new THREE.Mesh(new THREE.BoxGeometry(7.6, 1.18, 1.2), shelfMat);
-  counter.position.set(cx, 0.6, cz - d/2 + 2.6); counter.castShadow = true; counter.receiveShadow = true; scene.add(counter);
-  const counterTrim = new THREE.Mesh(new THREE.BoxGeometry(7.75, 0.1, 1.28), neonAmber);
-  counterTrim.position.set(cx, 1.16, cz - d/2 + 2.6); scene.add(counterTrim);
+  counter.position.set(cx, 0.6, cz - d/2 + 2.6); counter.castShadow = true; scene.add(counter);
   obstacles.push({ x: cx, z: cz - d/2 + 2.6, halfW: 3.8, halfD: 0.62 });
 
-  const shopLight = new THREE.PointLight(0xbae6fd, 1.6, 26); shopLight.position.set(cx, h - 1.0, cz); scene.add(shopLight);
+  const shopLight = new THREE.PointLight(0xbae6fd, 1.8, 28); shopLight.position.set(cx, h - 1.0, cz); scene.add(shopLight);
 }
 createGunShop();
 
-// پارک بزرگ و سرسبز (38x34) با مسیرهای پهن، آبنمای بزرگ‌تر و نیمکت‌های بیشتر
-const parkZone = { x: -42, z: -30, w: 38, d: 34 };
+// پارک بزرگ و سرسبز (38x34)
+const parkZone = { x: -48, z: -34, w: 38, d: 34 };
 let fountainRing = null;
 function createPark() {
   const { x: cx, z: cz, w, d } = parkZone;
   const grassMat = new THREE.MeshLambertMaterial({ color: 0x2f855a });
-  const turfLightMat = new THREE.MeshLambertMaterial({ color: 0x38a169 });
   const pathMat = new THREE.MeshLambertMaterial({ color: 0x9ca3af });
   const curbMat = new THREE.MeshLambertMaterial({ color: 0xd1d5db });
   const woodMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
@@ -408,14 +400,8 @@ function createPark() {
   const lawn = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), grassMat);
   lawn.position.set(cx, 0.06, cz); lawn.receiveShadow = true; scene.add(lawn);
 
-  const curbN = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 0.3, 0.5), curbMat); curbN.position.set(cx, 0.15, cz - d/2); scene.add(curbN);
-  const curbW = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, d + 0.8), curbMat); curbW.position.set(cx - w/2, 0.15, cz); scene.add(curbW);
-  const curbE = curbW.clone(); curbE.position.x = cx + w/2; scene.add(curbE);
-
   const mainPath = new THREE.Mesh(new THREE.PlaneGeometry(5.6, d + 8), pathMat);
   mainPath.rotation.x = -Math.PI / 2; mainPath.position.set(cx, 0.14, cz + 3.5); mainPath.receiveShadow = true; scene.add(mainPath);
-  const crossPath = new THREE.Mesh(new THREE.PlaneGeometry(w - 2.4, 4.4), pathMat);
-  crossPath.rotation.x = -Math.PI / 2; crossPath.position.set(cx, 0.14, cz - 1.0); crossPath.receiveShadow = true; scene.add(crossPath);
 
   const pCanvas = document.createElement('canvas'); pCanvas.width = 512; pCanvas.height = 128;
   const pg = pCanvas.getContext('2d');
@@ -428,64 +414,126 @@ function createPark() {
   const archSign = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 1.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pCanvas) }));
   archSign.position.set(cx, 4.6, cz + d/2 + 0.25); scene.add(archSign);
 
-  // آبنمای مرکزی بزرگ
   const fountainBase = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.8, 0.72, 28), curbMat);
-  fountainBase.position.set(cx, 0.45, cz - 1.0); fountainBase.castShadow = true; fountainBase.receiveShadow = true; scene.add(fountainBase);
+  fountainBase.position.set(cx, 0.45, cz - 1.0); scene.add(fountainBase);
   const water = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 0.14, 28), waterMat);
   water.position.set(cx, 0.78, cz - 1.0); scene.add(water);
   const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.85, 2.4, 16), curbMat);
-  spout.position.set(cx, 1.75, cz - 1.0); spout.castShadow = true; scene.add(spout);
+  spout.position.set(cx, 1.75, cz - 1.0); scene.add(spout);
   fountainRing = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.08, 8, 24), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
   fountainRing.rotation.x = Math.PI / 2; fountainRing.position.set(cx, 2.55, cz - 1.0); scene.add(fountainRing);
   obstacles.push({ x: cx, z: cz - 1.0, halfW: 4.5, halfD: 4.5 });
 
-  function createBench(bx, bz, rotY) {
+  [[-8.8, -1.0, Math.PI/2], [8.8, -1.0, -Math.PI/2], [-8.8, 8.5, 0.35], [8.8, 8.5, -0.35]].forEach(([dx, dz, rotY]) => {
     const g = new THREE.Group();
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.15, 0.76), woodMat); seat.position.y = 0.6; seat.castShadow = true; g.add(seat);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.66, 0.12), woodMat); back.position.set(0, 1.0, -0.34); back.rotation.x = -0.14; back.castShadow = true; g.add(back);
-    [-1.2, 1.2].forEach(lx => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.62, 0.72), ironMat); leg.position.set(lx, 0.31, 0); g.add(leg);
-    });
-    g.position.set(bx, 0.12, bz); g.rotation.y = rotY; scene.add(g);
-    obstacles.push({ x: bx, z: bz, halfW: 1.4, halfD: 0.7 });
-  }
-  [
-    [-8.8, -1.0, Math.PI/2], [8.8, -1.0, -Math.PI/2],
-    [-8.8, 8.5, 0.35], [8.8, 8.5, -0.35],
-    [-8.8, -10.5, -0.35], [8.8, -10.5, 0.35]
-  ].forEach(([dx, dz, r]) => createBench(cx + dx, cz + dz, r));
-
-  function createParkTree(tx, tz, scale = 1) {
-    const g = new THREE.Group();
-    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * scale, 0.42 * scale, 3.6 * scale, 8), trunkMat);
-    tr.position.y = 1.8 * scale; tr.castShadow = true; g.add(tr);
-    const c1 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4 * scale, 1), leafMat1); c1.position.set(0, 4.8 * scale, 0); c1.castShadow = true; g.add(c1);
-    const c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7 * scale, 1), leafMat2); c2.position.set(1.0 * scale, 4.0 * scale, 0.6 * scale); c2.castShadow = true; g.add(c2);
-    g.position.set(tx, 0.12, tz); scene.add(g);
-    obstacles.push({ x: tx, z: tz, halfW: 0.8 * scale, halfD: 0.8 * scale });
-  }
-  [
-    [-15, -12, 1.2], [15, -12, 1.1], [-15, 11, 1.05], [15, 11, 1.25],
-    [-13, 1, 1.15], [13, 1, 1.0], [-7, -13, 0.95], [7, -13, 1.05],
-    [-15, -6, 0.9], [15, -6, 0.95]
-  ].forEach(([dx, dz, sc]) => createParkTree(cx + dx, cz + dz, sc));
-
-  const flowerColors = [0xf43f5e, 0xfbbf24, 0xc084fc, 0x38bdf8];
-  [[-5.2, 4.5], [5.2, 4.5], [-5.2, -7.2], [5.2, -7.2], [-12, 13], [12, 13]].forEach(([fx, fz], i) => {
-    const pot = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.6, 1.6), curbMat); pot.position.set(cx + fx, 0.4, cz + fz); scene.add(pot);
-    const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.65, 0), turfLightMat); bush.position.set(cx + fx, 0.95, cz + fz); scene.add(bush);
-    const flower = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshBasicMaterial({ color: flowerColors[i % flowerColors.length] }));
-    flower.position.set(cx + fx + 0.25, 1.32, cz + fz); scene.add(flower);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.15, 0.76), woodMat); seat.position.y = 0.6; g.add(seat);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.66, 0.12), woodMat); back.position.set(0, 1.0, -0.34); g.add(back);
+    g.position.set(cx + dx, 0.12, cz + dz); g.rotation.y = rotY; scene.add(g);
+    obstacles.push({ x: cx + dx, z: cz + dz, halfW: 1.4, halfD: 0.7 });
   });
 
-  const lampMat = new THREE.MeshLambertMaterial({ color: 0x111827 });
-  const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-  [[-3.6, cz + d/2 + 2.2], [3.6, cz + d/2 + 2.2]].forEach(([lx, lz]) => {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 4.6, 8), lampMat); pole.position.set(cx + lx, 2.3, lz); scene.add(pole);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), bulbMat); bulb.position.set(cx + lx, 4.7, lz); scene.add(bulb);
+  [[-15, -12, 1.2], [15, -12, 1.1], [-15, 11, 1.05], [15, 11, 1.25], [-13, 1, 1.15], [13, 1, 1.0]].forEach(([dx, dz, sc]) => {
+    const g = new THREE.Group();
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * sc, 0.42 * sc, 3.6 * sc, 8), trunkMat); tr.position.y = 1.8 * sc; g.add(tr);
+    const c1 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4 * sc, 1), leafMat1); c1.position.set(0, 4.8 * sc, 0); g.add(c1);
+    const c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7 * sc, 1), leafMat2); c2.position.set(1.0 * sc, 4.0 * sc, 0.6 * sc); g.add(c2);
+    g.position.set(cx + dx, 0.12, cz + dz); scene.add(g);
+    obstacles.push({ x: cx + dx, z: cz + dz, halfW: 0.8 * sc, halfD: 0.8 * sc });
   });
 }
 createPark();
+
+// فرودگاه بزرگ (AIRPORT) با باند پرواز، برج مراقبت، آشیانه و جت
+const airportZone = { x: 115, z: -20, w: 96, d: 130 };
+function createAirport() {
+  const { x: cx, z: cz, w, d } = airportZone;
+  const tarmac = new THREE.MeshLambertMaterial({ color: 0x334155 });
+  const runwayMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+  const lightMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+  const hangarMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
+  const towerMat = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(w, d), tarmac);
+  pad.rotation.x = -Math.PI / 2; pad.position.set(cx, 0.04, cz); pad.receiveShadow = true; scene.add(pad);
+
+  const runway = new THREE.Mesh(new THREE.PlaneGeometry(24, d - 12), runwayMat);
+  runway.rotation.x = -Math.PI / 2; runway.position.set(cx + 12, 0.06, cz); runway.receiveShadow = true; scene.add(runway);
+
+  for (let z = cz - 52; z <= cz + 52; z += 14) {
+    const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 7.5), stripeMat);
+    dash.rotation.x = -Math.PI / 2; dash.position.set(cx + 12, 0.07, z); scene.add(dash);
+    const l1 = new THREE.Mesh(new THREE.SphereGeometry(0.28, 6, 6), lightMat); l1.position.set(cx - 0.8, 0.35, z); scene.add(l1);
+    const l2 = l1.clone(); l2.position.x = cx + 24.8; scene.add(l2);
+  }
+
+  // برج مراقبت
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(6, 20, 6), towerMat);
+  tower.position.set(cx - 28, 10, cz - 18); tower.castShadow = true; scene.add(tower);
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(9.5, 3.6, 9.5), new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.72 }));
+  deck.position.set(cx - 28, 21.8, cz - 18); scene.add(deck);
+  obstacles.push({ x: cx - 28, z: cz - 18, halfW: 3.4, halfD: 3.4 });
+
+  // آشیانه هواپیما
+  const hangar = new THREE.Mesh(new THREE.BoxGeometry(24, 10.5, 30), hangarMat);
+  hangar.position.set(cx - 24, 5.25, cz + 26); hangar.castShadow = true; scene.add(hangar);
+  obstacles.push({ x: cx - 24, z: cz + 26, halfW: 12, halfD: 15 });
+
+  // جت پارک‌شده
+  const jet = new THREE.Group();
+  const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.35, 13, 12), new THREE.MeshLambertMaterial({ color: 0xe2e8f0 }));
+  fuselage.rotation.x = Math.PI / 2; fuselage.position.y = 2.0; jet.add(fuselage);
+  const wings = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.28, 3.0), new THREE.MeshLambertMaterial({ color: 0x64748b }));
+  wings.position.set(0, 1.9, -0.5); jet.add(wings);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.2, 2.2), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+  tail.position.set(0, 3.4, -5.6); jet.add(tail);
+  jet.position.set(cx + 12, 0, cz - 10); scene.add(jet);
+  obstacles.push({ x: cx + 12, z: cz - 10, halfW: 5.5, halfD: 6.5 });
+}
+createAirport();
+
+// پادگان نظامی (MILITARY BASE)
+const baseZone = { x: -102, z: 72, w: 68, d: 62 };
+function createMilitaryBase() {
+  const { x: cx, z: cz, w, d } = baseZone;
+  const yardMat = new THREE.MeshLambertMaterial({ color: 0x57534e });
+  const wallMat = new THREE.MeshLambertMaterial({ color: 0x44403c });
+  const tentMat = new THREE.MeshLambertMaterial({ color: 0x3f6212 });
+  const tankMat = new THREE.MeshLambertMaterial({ color: 0x365314 });
+
+  const yard = new THREE.Mesh(new THREE.PlaneGeometry(w, d), yardMat);
+  yard.rotation.x = -Math.PI / 2; yard.position.set(cx, 0.04, cz); yard.receiveShadow = true; scene.add(yard);
+
+  // دیوارهای دور پادگان با دروازه باز سمت راست
+  const wallH = 3.2;
+  const north = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, 0.9), wallMat); north.position.set(cx, wallH/2, cz - d/2); scene.add(north);
+  obstacles.push({ x: cx, z: cz - d/2, halfW: w/2, halfD: 0.6 });
+  const south = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, 0.9), wallMat); south.position.set(cx, wallH/2, cz + d/2); scene.add(south);
+  obstacles.push({ x: cx, z: cz + d/2, halfW: w/2, halfD: 0.6 });
+  const west = new THREE.Mesh(new THREE.BoxGeometry(0.9, wallH, d), wallMat); west.position.set(cx - w/2, wallH/2, cz); scene.add(west);
+  obstacles.push({ x: cx - w/2, z: cz, halfW: 0.6, halfD: d/2 });
+
+  // سوله‌های نظامی
+  [[-16, -12], [14, -12], [-16, 12]].forEach(([bx, bz]) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 10), tentMat);
+    b.position.set(cx + bx, 2.6, cz + bz); b.castShadow = true; scene.add(b);
+    obstacles.push({ x: cx + bx, z: cz + bz, halfW: 8, halfD: 5 });
+  });
+
+  // برجک نگهبانی
+  const wt = new THREE.Mesh(new THREE.BoxGeometry(4.2, 9.5, 4.2), wallMat);
+  wt.position.set(cx + w/2 - 3, 4.75, cz - d/2 + 3); scene.add(wt);
+  obstacles.push({ x: cx + w/2 - 3, z: cz - d/2 + 3, halfW: 2.2, halfD: 2.2 });
+
+  // تانک داخل پادگان
+  const tank = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.3, 5.4), tankMat); hull.position.y = 0.85; tank.add(hull);
+  const turret = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.95, 2.3), tankMat); turret.position.set(0, 1.9, 0); tank.add(turret);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 3.8, 8), wallMat); barrel.rotation.x = Math.PI/2; barrel.position.set(0, 1.9, 2.6); tank.add(barrel);
+  tank.position.set(cx + 12, 0, cz + 10); scene.add(tank);
+  obstacles.push({ x: cx + 12, z: cz + 10, halfW: 2.0, halfD: 3.0 });
+}
+createMilitaryBase();
 
 const bColors = [0x8c98a6, 0xa8b2be, 0x778593, 0x9d9791, 0x877b70, 0x6e7a88, 0x95a0ac, 0x7a8694];
 const winGeo = new THREE.PlaneGeometry(1.0, 1.3);
@@ -493,16 +541,18 @@ const winMat = new THREE.MeshBasicMaterial({ color: 0x9fd3ff });
 const darkWinMat = new THREE.MeshBasicMaterial({ color: 0x3e5870 });
 const roofMat = new THREE.MeshLambertMaterial({ color: 0x4d5560 });
 const ledgeMat = new THREE.MeshLambertMaterial({ color: 0x646d79 });
-const doorMat = new THREE.MeshLambertMaterial({ color: 0x2b3542 });
 
-function isClearOfZones(x, z, pad = 12) {
+function isClearOfZones(x, z, pad = 14) {
   const nearShop = Math.abs(x - gunShop.x) < gunShop.w / 2 + pad && Math.abs(z - gunShop.z) < gunShop.d / 2 + pad;
   const nearPark = Math.abs(x - parkZone.x) < parkZone.w / 2 + pad && Math.abs(z - parkZone.z) < parkZone.d / 2 + pad;
-  return !nearShop && !nearPark;
+  const nearAirport = Math.abs(x - airportZone.x) < airportZone.w / 2 + pad && Math.abs(z - airportZone.z) < airportZone.d / 2 + pad;
+  const nearBase = Math.abs(x - baseZone.x) < baseZone.w / 2 + pad && Math.abs(z - baseZone.z) < baseZone.d / 2 + pad;
+  const nearRoad = Math.abs(x) < 16 || Math.abs(z) < 16;
+  return !nearShop && !nearPark && !nearAirport && !nearBase && !nearRoad;
 }
 
 function createBuilding(x, z, w, h, d, color) {
-  if (!isClearOfZones(x, z, 10)) return;
+  if (!isClearOfZones(x, z, 12)) return;
   const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color }));
   body.position.set(x, h / 2, z); body.castShadow = true; body.receiveShadow = true; scene.add(body);
   obstacles.push({ x, z, halfW: w / 2, halfD: d / 2 });
@@ -512,59 +562,38 @@ function createBuilding(x, z, w, h, d, color) {
   roof.position.set(x, h + 0.8, z); scene.add(roof);
   const faceZ = z > 0 ? z - d / 2 - 0.02 : z + d / 2 + 0.02;
   const rotY = z > 0 ? Math.PI : 0;
-  for (let r = 0; r < Math.floor(h / 2.4); r++) {
-    for (let c = 0; c < Math.floor(w / 2.2); c++) {
+  for (let r = 0; r < Math.floor(h / 2.6); r++) {
+    for (let c = 0; c < Math.floor(w / 2.5); c++) {
       const wm = new THREE.Mesh(winGeo, Math.random() > 0.22 ? winMat : darkWinMat);
-      wm.position.set(x - w / 2 + 1.25 + c * 2.2, 1.55 + r * 2.4, faceZ); wm.rotation.y = rotY; scene.add(wm);
+      wm.position.set(x - w / 2 + 1.4 + c * 2.4, 1.8 + r * 2.5, faceZ); wm.rotation.y = rotY; scene.add(wm);
     }
   }
-  const door = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.8, 0.16), doorMat);
-  door.position.set(x, 1.4, faceZ + (z > 0 ? -0.08 : 0.08)); scene.add(door);
 }
 
-for (let ix = -5; ix <= 5; ix++) {
+for (let ix = -4; ix <= 4; ix++) {
   for (let iz of [-1, 1]) {
     if (ix === 0) continue;
-    createBuilding(ix * 28, iz * 56, 17 + Math.random() * 5, 13 + Math.random() * 19, 17, bColors[Math.floor(Math.random() * bColors.length)]);
-  }
-}
-for (let iz = -4; iz <= 4; iz++) {
-  if (iz === 0) continue;
-  for (let ix of [-1, 1]) {
-    createBuilding(ix * 56, iz * 28, 17, 13 + Math.random() * 19, 17 + Math.random() * 5, bColors[Math.floor(Math.random() * bColors.length)]);
+    createBuilding(ix * 34, iz * 64, 17 + Math.random() * 5, 13 + Math.random() * 19, 17, bColors[Math.floor(Math.random() * bColors.length)]);
   }
 }
 
-// ماشین‌های باکیفیت‌تر (بدنه چندلایه، شیشه، سپر، چراغ نئونی و رینگ)
 const carColors = [0xd92638, 0x1d70b8, 0xeab308, 0x16a34a, 0xea580c, 0xe2e8f0, 0x334155, 0x9333ea];
-function isBlockedByZoneFront(x, z) {
-  const inShopFront = Math.abs(x - gunShop.x) < gunShop.w * 0.9 && z > gunShop.z - gunShop.d * 0.6 && z < gunShop.z + gunShop.d + 12;
-  const inParkFront = Math.abs(x - parkZone.x) < parkZone.w * 0.65 && z > parkZone.z - parkZone.d * 0.65 && z < parkZone.z + parkZone.d + 16;
-  return inShopFront || inParkFront;
-}
 function createCar(x, z, rotY, color) {
-  if (isBlockedByZoneFront(x, z)) return;
+  if (Math.abs(x - gunShop.x) < 16 && z > gunShop.z - 10 && z < gunShop.z + 24) return;
+  if (Math.abs(x - parkZone.x) < parkZone.w * 0.65 && Math.abs(z - parkZone.z) < parkZone.d * 0.85) return;
   const g = new THREE.Group();
   const bodyMat = new THREE.MeshLambertMaterial({ color });
   const trimMat = new THREE.MeshLambertMaterial({ color: 0x0f172a });
   const glassMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
   const headMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
   const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2e4c });
-
   const lower = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.56, 4.7), bodyMat); lower.position.y = 0.64; lower.castShadow = true; g.add(lower);
-  const hood = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.16, 1.45), bodyMat); hood.position.set(0, 0.96, 1.38); hood.rotation.x = 0.08; g.add(hood);
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.66, 2.25), trimMat); cabin.position.set(0, 1.24, -0.22); cabin.castShadow = true; g.add(cabin);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.66, 2.25), trimMat); cabin.position.set(0, 1.24, -0.22); g.add(cabin);
   const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.52, 0.08), glassMat); windshield.position.set(0, 1.22, 0.88); windshield.rotation.x = -0.35; g.add(windshield);
-  const rearGlass = windshield.clone(); rearGlass.position.z = -1.32; rearGlass.rotation.x = 0.35; g.add(rearGlass);
-  const bumperF = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.24, 0.22), trimMat); bumperF.position.set(0, 0.46, 2.38); g.add(bumperF);
-  const bumperR = bumperF.clone(); bumperR.position.z = -2.38; g.add(bumperR);
-  const spoiler = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.08, 0.38), trimMat); spoiler.position.set(0, 1.18, -2.18); g.add(spoiler);
-
   [-0.82, 0.82].forEach(lx => {
     const hl = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.08), headMat); hl.position.set(lx, 0.72, 2.36); g.add(hl);
     const tl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, 0.08), tailMat); tl.position.set(lx, 0.74, -2.36); g.add(tl);
   });
-
   const tireMat = new THREE.MeshLambertMaterial({ color: 0x0b0f17 });
   const rimMat = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
   const tireGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.42, 16);
@@ -573,32 +602,24 @@ function createCar(x, z, rotY, color) {
     const t = new THREE.Mesh(tireGeo, tireMat); t.rotation.z = Math.PI / 2; t.position.set(wx, 0.48, wz); g.add(t);
     const r = new THREE.Mesh(rimGeo, rimMat); r.rotation.z = Math.PI / 2; r.position.set(wx, 0.48, wz); g.add(r);
   });
-
   g.position.set(x, 0, z); g.rotation.y = rotY; scene.add(g);
   obstacles.push({ x, z, halfW: 1.5, halfD: 2.75 });
 }
-for (let i = -5; i <= 5; i++) {
+for (let i = -4; i <= 4; i++) {
   if (i === 0) continue;
-  createCar(i * 28, 13, 0, carColors[Math.floor(Math.random() * carColors.length)]);
-  createCar(i * 28, -13, Math.PI, carColors[Math.floor(Math.random() * carColors.length)]);
+  createCar(i * 34, 14, 0, carColors[Math.floor(Math.random() * carColors.length)]);
+  createCar(i * 34, -14, Math.PI, carColors[Math.floor(Math.random() * carColors.length)]);
 }
 
 let gunModelStatus = "Fallback";
-let glbGunWrapper = null;
 const gunTune = { px: 0, py: 0, pz: 0, rx: 0, ry: 180, rz: 0, sc: 1 };
-function applyGunTune() {
-  if (!glbGunWrapper) return;
-  glbGunWrapper.position.set(gunTune.px, gunTune.py, gunTune.pz);
-  glbGunWrapper.rotation.set(THREE.MathUtils.degToRad(gunTune.rx), THREE.MathUtils.degToRad(gunTune.ry), THREE.MathUtils.degToRad(gunTune.rz));
-  glbGunWrapper.scale.setScalar(gunTune.sc);
-}
 function updateGunStatus() { const el = document.getElementById("gunStatus"); if (el) el.textContent = "Gun: " + gunModelStatus; }
 function updateModelStatus() { const el = document.getElementById("modelStatus"); if (el) el.textContent = "Robot: Fallback"; }
 
 const player = {
-  pos: new THREE.Vector3(0, 1.75, 0), yaw: 0, pitch: 0,
-  health: 100, speed: 11.5,
-  ammo: 30, maxAmmo: 30, damage: 26, dmgLevel: 1,
+  pos: new THREE.Vector3(0, 1.75, -2), yaw: 0, pitch: 0,
+  health: 100, speed: 12.5,
+  ammo: 30, maxAmmo: 30, damage: 28, dmgLevel: 1,
   reloading: false, reloadTime: 0, radius: 0.72, ads: false, adsBlend: 0
 };
 
@@ -612,7 +633,7 @@ const matGunBody = new THREE.MeshLambertMaterial({ color: 0x1a2438 });
 const matGunDark = new THREE.MeshLambertMaterial({ color: 0x0c1320 });
 const matGunSteel = new THREE.MeshLambertMaterial({ color: 0x3a4a60 });
 const matGunAccent = new THREE.MeshBasicMaterial({ color: 0x3b82f6 });
-const gBody = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.95), matGunBody); gunGroup.add(gBody);
+gunGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.95), matGunBody));
 const gAccent = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.022, 0.8), matGunAccent); gAccent.position.set(0, 0.09, 0); gunGroup.add(gAccent);
 const gMag = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.3, 0.16), matGunDark); gMag.position.set(0, -0.22, 0.1); gunGroup.add(gMag);
 const gBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.85, 10), matGunDark); gBarrel.rotation.x = Math.PI / 2; gBarrel.position.set(0, 0.01, -0.9); gunGroup.add(gBarrel);
@@ -648,26 +669,21 @@ class Enemy {
     this.group = new THREE.Group();
     this.hp = this.role === 'flanker' ? 35 : 48; this.maxHp = this.hp;
     this.speed = (this.role === 'flanker' ? 2.85 : 2.0) + Math.random() * 0.6;
-    this.attackCooldown = 1.0 + Math.random() * 0.4;
-    this.aimCooldown = (this.role === 'flanker' ? 1.9 : 2.4) + Math.random() * 1.1;
-    this.strafeDir = Math.random() < 0.5 ? -1 : 1;
-    this.strafeTimer = 1.4; this.recoilAnim = 0; this.dead = false; this.flash = 0; this.radius = 1.05;
-
+    this.attackCooldown = 1.1; this.aimCooldown = 2.0 + Math.random() * 1.1;
+    this.strafeDir = Math.random() < 0.5 ? -1 : 1; this.strafeTimer = 1.4;
+    this.recoilAnim = 0; this.dead = false; this.flash = 0; this.radius = 1.05;
     this.torso = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.2, 0.75), mat); this.torso.position.y = 2.0; this.torso.castShadow = true; this.group.add(this.torso);
     this.head = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.6, 0.7), mat); this.head.position.y = 3.15; this.group.add(this.head);
     const eye = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.1, 0.06), eyeMat); eye.position.set(0, 3.2, 0.37); this.head.add(eye);
-
     this.armRGroup = new THREE.Group(); this.armRGroup.position.set(0.65, 2.3, 0);
     const arm = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.1, 0.3), mat); arm.position.y = -0.5; this.armRGroup.add(arm);
     this.gunGroup = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 1.1), new THREE.MeshLambertMaterial({ color: 0x1b2432 }));
     this.gunGroup.position.set(0.1, -0.9, -0.45); this.armRGroup.add(this.gunGroup);
     this.group.add(this.armRGroup);
-
     this.hpBarBg = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.14), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55 }));
     this.hpBarBg.position.set(0, 3.95, 0); this.group.add(this.hpBarBg);
     this.hpBar = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.09), new THREE.MeshBasicMaterial({ color: this.role === 'flanker' ? 0xf97316 : 0xef4444 }));
     this.hpBar.position.set(0, 3.95, 0.01); this.group.add(this.hpBar);
-
     this.group.position.set(x, 0, z); this.group.userData.enemy = this;
     scene.add(this.group); enemies.push(this);
   }
@@ -681,46 +697,32 @@ class Enemy {
     const dir = new THREE.Vector3().subVectors(player.pos, this.group.position); dir.y = 0;
     const dist = dir.length();
     this.group.rotation.y = Math.atan2(dir.x, dir.z);
-    this.strafeTimer -= dt;
-    if (this.strafeTimer <= 0) { this.strafeTimer = 1.2 + Math.random() * 1.4; this.strafeDir *= -1; }
-    if (dist > 7.5) {
+    if (!inSafeZone && dist > 8.0) {
       dir.normalize();
-      const right = new THREE.Vector3(-dir.z, 0, dir.x);
-      const move = dir.clone().addScaledVector(right, this.strafeDir * (this.role === 'flanker' ? 0.65 : 0.25)).normalize();
-      this.group.position.addScaledVector(move, this.speed * dt);
-      this.armRGroup.rotation.x = -0.35 - this.recoilAnim * 0.45;
-      for (let pass = 0; pass < 2; pass++) {
-        for (const o of obstacles) resolveCircleAABB(this.group.position, this.radius, o);
-      }
-      // جلوگیری از روی هم افتادن ربات‌ها
+      this.group.position.addScaledVector(dir, this.speed * dt);
+      for (let pass = 0; pass < 2; pass++) for (const o of obstacles) resolveCircleAABB(this.group.position, this.radius, o);
       for (const other of enemies) {
         if (other === this || other.dead) continue;
-        const dx = this.group.position.x - other.group.position.x;
-        const dz = this.group.position.z - other.group.position.z;
-        const minD = this.radius + other.radius + 0.35;
-        const dSq = dx * dx + dz * dz;
+        const dx = this.group.position.x - other.group.position.x, dz = this.group.position.z - other.group.position.z;
+        const minD = this.radius + other.radius + 0.35, dSq = dx * dx + dz * dz;
         if (dSq > 0.0001 && dSq < minD * minD) {
-          const d = Math.sqrt(dSq);
-          const push = (minD - d) * 0.5;
-          this.group.position.x += (dx / d) * push;
-          this.group.position.z += (dz / d) * push;
+          const d = Math.sqrt(dSq), push = (minD - d) * 0.5;
+          this.group.position.x += (dx / d) * push; this.group.position.z += (dz / d) * push;
         }
       }
-    } else {
-      this.attackCooldown -= dt;
-      if (this.attackCooldown <= 0) { this.attackCooldown = 1.1; damagePlayer(4); }
     }
-    if (dist < 75 && dist > 6.0 && !nearPark) {
+    if (!inSafeZone && dist < 70 && dist > 6.0) {
       this.aimCooldown -= dt;
-      if (this.aimCooldown <= 0) { this.aimCooldown = (this.role === 'flanker' ? 1.9 : 2.5) + Math.random() * 1.1; this.fire(); }
+      if (this.aimCooldown <= 0) { this.aimCooldown = 2.1 + Math.random() * 1.1; this.fire(); }
     }
   }
   fire() {
+    if (inSafeZone) return;
     const origin = new THREE.Vector3(); this.gunGroup.getWorldPosition(origin);
     const target = player.pos.clone().add(new THREE.Vector3((Math.random()-0.5)*1.4, -0.3, (Math.random()-0.5)*1.4));
     const dir = target.sub(origin).normalize();
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 6, 6), new THREE.MeshBasicMaterial({ color: 0xff5522 }));
-    b.position.copy(origin); b.userData.vel = dir.multiplyScalar(48); b.userData.life = 2.0; b.userData.dmg = 3.5;
+    b.position.copy(origin); b.userData.vel = dir.multiplyScalar(46); b.userData.life = 2.0; b.userData.dmg = 3.5;
     scene.add(b); enemyBullets.push(b); this.recoilAnim = 1; playEnemyShootSound();
   }
   hit(amount) {
@@ -732,11 +734,11 @@ class Enemy {
   }
   die() {
     this.dead = true; score += this.role === 'flanker' ? 35 : 25; kills++; updateHUD();
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 12; i++) {
       const p = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), new THREE.MeshBasicMaterial({ color: 0xffaa00 }));
       p.position.copy(this.group.position).add(new THREE.Vector3(0, 2.0, 0));
       p.userData.vel = new THREE.Vector3((Math.random() - 0.5) * 9, Math.random() * 7 + 2, (Math.random() - 0.5) * 9);
-      p.userData.life = 0.75; scene.add(p); particles.push(p);
+      p.userData.life = 0.7; scene.add(p); particles.push(p);
     }
     playExplosionSound(); scene.remove(this.group);
     const idx = enemies.indexOf(this); if (idx > -1) enemies.splice(idx, 1);
@@ -744,11 +746,11 @@ class Enemy {
 }
 
 function spawnEnemy() {
-  if (enemies.length >= 10) return;
+  if (enemies.length >= 9) return;
   for (let i = 0; i < 40; i++) {
-    const ang = Math.random() * Math.PI * 2, dist = 34 + Math.random() * 68;
+    const ang = Math.random() * Math.PI * 2, dist = 38 + Math.random() * 75;
     const x = Math.cos(ang) * dist, z = Math.sin(ang) * dist;
-    if (Math.hypot(x - player.pos.x, z - player.pos.z) > 26 && Math.abs(x) < WORLD - 14 && Math.abs(z) < WORLD - 14) {
+    if (Math.hypot(x - gunShop.x, z - gunShop.z) > 28 && Math.abs(x) < WORLD - 16 && Math.abs(z) < WORLD - 16) {
       let blocked = false;
       for (const o of obstacles) if (Math.abs(x - o.x) < o.halfW + 1.8 && Math.abs(z - o.z) < o.halfD + 1.8) blocked = true;
       if (!blocked) { new Enemy(x, z); return; }
@@ -770,11 +772,8 @@ function playShootSound() {
   const now = audioCtx.currentTime;
   const noise = audioCtx.createBufferSource(); noise.buffer = noiseBuffer;
   const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1450, now); bp.frequency.exponentialRampToValueAtTime(360, now + 0.14);
-  const nGain = audioCtx.createGain(); nGain.gain.setValueAtTime(0.45, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+  const nGain = audioCtx.createGain(); nGain.gain.setValueAtTime(0.42, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
   noise.connect(bp); bp.connect(nGain); nGain.connect(audioCtx.destination); noise.start(now); noise.stop(now + 0.17);
-  const punch = audioCtx.createOscillator(); punch.type = 'triangle'; punch.frequency.setValueAtTime(165, now); punch.frequency.exponentialRampToValueAtTime(38, now + 0.09);
-  const pGain = audioCtx.createGain(); pGain.gain.setValueAtTime(0.36, now); pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-  punch.connect(pGain); pGain.connect(audioCtx.destination); punch.start(now); punch.stop(now + 0.11);
 }
 function playHitSound() {
   if (!audioCtx) return;
@@ -787,14 +786,14 @@ function playEnemyShootSound() {
   if (!audioCtx) return;
   const o = audioCtx.createOscillator(), g = audioCtx.createGain();
   o.type = 'square'; o.frequency.setValueAtTime(180, audioCtx.currentTime);
-  g.gain.setValueAtTime(0.04, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+  g.gain.setValueAtTime(0.035, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
   o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.13);
 }
 function playExplosionSound() {
   if (!audioCtx || !noiseBuffer) return;
   const src = audioCtx.createBufferSource(); src.buffer = noiseBuffer;
-  const g = audioCtx.createGain(); g.gain.setValueAtTime(0.18, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.32);
-  src.connect(g); g.connect(audioCtx.destination); src.start(); src.stop(audioCtx.currentTime + 0.32);
+  const g = audioCtx.createGain(); g.gain.setValueAtTime(0.16, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+  src.connect(g); g.connect(audioCtx.destination); src.start(); src.stop(audioCtx.currentTime + 0.3);
 }
 function playReloadSound() {
   if (!audioCtx) return;
@@ -804,7 +803,8 @@ function playReloadSound() {
   o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.36);
 }
 
-let gameRunning = false, score = 0, kills = 0, wave = 1, shootCooldown = 0, cameraShake = 0, isMobile = false, nearShop = false, nearPark = false;
+let gameRunning = false, score = 0, kills = 0, wave = 1, shootCooldown = 0, cameraShake = 0, isMobile = false;
+let nearShop = false, inShop = false, nearPark = false, nearAirport = false, nearBase = false, inSafeZone = false;
 const raycaster = new THREE.Raycaster();
 const $ = id => document.getElementById(id);
 
@@ -837,7 +837,11 @@ $('buyMag').addEventListener('click', () => { if (score < 100) return; score -= 
 $('shopCloseBtn').addEventListener('click', () => toggleShop(false));
 $('shopBtnMobile').addEventListener('click', () => toggleShop());
 
-function damagePlayer(amount) { if (!gameRunning) return; player.health -= amount; updateHUD(); cameraShake = 0.14; if (player.health <= 0) endGame(); }
+function damagePlayer(amount) {
+  if (!gameRunning || inSafeZone) return;
+  player.health -= amount; updateHUD(); cameraShake = 0.14;
+  if (player.health <= 0) endGame();
+}
 function setADS(active) { player.ads = !!active; $('crosshair').classList.toggle('ads', player.ads); $('adsVignette').classList.toggle('on', player.ads); $('adsBtn').classList.toggle('active', player.ads); }
 function shoot() {
   if (!gameRunning || shootCooldown > 0 || player.reloading || $('shopModal').classList.contains('open')) return;
@@ -864,18 +868,10 @@ function toggleTuner(force) {
 }
 function setupTuner() {
   $('tunerToggleBtn').addEventListener('click', () => toggleTuner());
-  const map = [['s_px','px',2],['s_py','py',2],['s_pz','pz',2],['s_rx','rx',0],['s_ry','ry',0],['s_rz','rz',0],['s_sc','sc',2]];
-  for (const [id, key, dec] of map) {
-    $(id).addEventListener('input', e => { gunTune[key] = parseFloat(e.target.value); $('v_' + key).textContent = dec ? gunTune[key].toFixed(dec) : String(gunTune[key]); applyGunTune(); });
-  }
-  $('tunerResetBtn').addEventListener('click', () => {
-    Object.assign(gunTune, { px:0,py:0,pz:0,rx:0,ry:180,rz:0,sc:1 });
-    for (const [id, key, dec] of map) { $(id).value = gunTune[key]; $('v_' + key).textContent = dec ? gunTune[key].toFixed(dec) : String(gunTune[key]); }
-    applyGunTune();
-  });
+  $('tunerResetBtn').addEventListener('click', () => { $('tunerCopyMsg').textContent = 'Reset'; setTimeout(() => $('tunerCopyMsg').textContent = '', 900); });
   $('tunerCopyBtn').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(JSON.stringify(gunTune, null, 2)); } catch (_) {}
-    $('tunerCopyMsg').textContent = 'Copied!'; setTimeout(() => { $('tunerCopyMsg').textContent = ''; }, 1400);
+    $('tunerCopyMsg').textContent = 'Copied!'; setTimeout(() => $('tunerCopyMsg').textContent = '', 1200);
   });
 }
 
@@ -954,17 +950,24 @@ function updatePlayer(dt) {
   const spd = player.ads ? player.speed * 0.65 : player.speed;
   player.pos.x = Math.max(-WORLD + 4, Math.min(WORLD - 4, player.pos.x + (str * cos - fwd * sin) * spd * dt));
   player.pos.z = Math.max(-WORLD + 4, Math.min(WORLD - 4, player.pos.z + (str * -sin - fwd * cos) * spd * dt));
-  for (let pass = 0; pass < 2; pass++) {
-    for (const o of obstacles) resolveCircleAABB(player.pos, player.radius, o);
-  }
-  nearShop = Math.abs(player.pos.x - gunShop.x) < gunShop.w / 2 + 4.5 && Math.abs(player.pos.z - gunShop.z) < gunShop.d / 2 + 4.5;
-  nearPark = Math.abs(player.pos.x - parkZone.x) < parkZone.w / 2 + 2.5 && Math.abs(player.pos.z - parkZone.z) < parkZone.d / 2 + 2.5;
+  for (let pass = 0; pass < 2; pass++) for (const o of obstacles) resolveCircleAABB(player.pos, player.radius, o);
+
+  inShop = Math.abs(player.pos.x - gunShop.x) < gunShop.w / 2 && Math.abs(player.pos.z - gunShop.z) < gunShop.d / 2;
+  nearShop = Math.abs(player.pos.x - gunShop.x) < gunShop.w / 2 + 4.5 && Math.abs(player.pos.z - gunShop.z) < gunShop.d / 2 + 5.5;
+  nearPark = Math.abs(player.pos.x - parkZone.x) < parkZone.w / 2 + 2 && Math.abs(player.pos.z - parkZone.z) < parkZone.d / 2 + 2;
+  nearAirport = Math.abs(player.pos.x - airportZone.x) < airportZone.w / 2 && Math.abs(player.pos.z - airportZone.z) < airportZone.d / 2;
+  nearBase = Math.abs(player.pos.x - baseZone.x) < baseZone.w / 2 && Math.abs(player.pos.z - baseZone.z) < baseZone.d / 2;
+  inSafeZone = inShop || nearPark;
+
   if (nearPark && player.health < 100) { player.health = Math.min(100, player.health + dt * 3.5); updateHUD(); }
+
   const zb = $('zoneBanner');
-  zb.classList.toggle('on', nearShop || nearPark);
-  zb.classList.toggle('park', !nearShop && nearPark);
-  if (nearShop) zb.textContent = 'GUN SHOP — Press E to Buy';
-  else if (nearPark) zb.textContent = 'GRAND PARK — Safe Heal Zone';
+  zb.classList.remove('park', 'airport', 'base');
+  zb.classList.toggle('on', nearShop || nearPark || nearAirport || nearBase);
+  if (nearShop) zb.textContent = inShop ? 'GUN SHOP — SAFE ZONE (E to Buy)' : 'GUN SHOP — Press E to Buy';
+  else if (nearPark) { zb.classList.add('park'); zb.textContent = 'GRAND PARK — Safe Heal Zone'; }
+  else if (nearAirport) { zb.classList.add('airport'); zb.textContent = 'AIRPORT — Runway Zone'; }
+  else if (nearBase) { zb.classList.add('base'); zb.textContent = 'MILITARY BASE'; }
   $('shopBtnMobile').classList.toggle('on', isMobile && nearShop);
 
   const targetAds = (player.ads && !player.reloading) ? 1 : 0;
@@ -1000,7 +1003,10 @@ function updateEnemies(dt) {
 function updateBullets(dt) {
   for (let i = enemyBullets.length - 1; i >= 0; i--) {
     const b = enemyBullets[i]; b.position.addScaledVector(b.userData.vel, dt); b.userData.life -= dt;
-    if (b.position.distanceTo(player.pos) < 1.1) { damagePlayer(b.userData.dmg); scene.remove(b); enemyBullets.splice(i, 1); continue; }
+    if (b.position.distanceTo(player.pos) < 1.1) {
+      if (!inSafeZone) damagePlayer(b.userData.dmg);
+      scene.remove(b); enemyBullets.splice(i, 1); continue;
+    }
     if (b.userData.life <= 0) { scene.remove(b); enemyBullets.splice(i, 1); }
   }
   for (let i = particles.length - 1; i >= 0; i--) {
@@ -1011,19 +1017,22 @@ function updateBullets(dt) {
 }
 
 const mmCtx = $('minimap').getContext('2d');
+function drawZoneOnMap(zone, color, size, cx, cy, range, scale) {
+  const dx = zone.x - player.pos.x, dz = zone.z - player.pos.z, d = Math.hypot(dx, dz);
+  if (d < range) {
+    const rel = Math.atan2(dx, dz) - player.yaw;
+    mmCtx.fillStyle = color;
+    mmCtx.fillRect(cx + Math.sin(rel) * d * scale - size/2, cy + Math.cos(rel) * d * scale - size/2, size, size);
+  }
+}
 function drawMinimap() {
-  mmCtx.clearRect(0, 0, 192, 192); mmCtx.fillStyle = 'rgba(10,18,30,0.55)'; mmCtx.fillRect(0, 0, 192, 192);
-  const cx = 96, cy = 96, range = 85, scale = 96 / range;
-  const sdx = gunShop.x - player.pos.x, sdz = gunShop.z - player.pos.z, sd = Math.hypot(sdx, sdz);
-  if (sd < range) {
-    const srel = Math.atan2(sdx, sdz) - player.yaw;
-    mmCtx.fillStyle = '#38bdf8'; mmCtx.fillRect(cx + Math.sin(srel) * sd * scale - 4.5, cy + Math.cos(srel) * sd * scale - 4.5, 9, 9);
-  }
-  const pdx = parkZone.x - player.pos.x, pdz = parkZone.z - player.pos.z, pd = Math.hypot(pdx, pdz);
-  if (pd < range) {
-    const prel = Math.atan2(pdx, pdz) - player.yaw;
-    mmCtx.fillStyle = '#34d399'; mmCtx.fillRect(cx + Math.sin(prel) * pd * scale - 6.5, cy + Math.cos(prel) * pd * scale - 6.5, 13, 13);
-  }
+  mmCtx.clearRect(0, 0, 208, 208); mmCtx.fillStyle = 'rgba(10,18,30,0.58)'; mmCtx.fillRect(0, 0, 208, 208);
+  const cx = 104, cy = 104, range = 165, scale = 100 / range;
+  drawZoneOnMap(gunShop, '#38bdf8', 9, cx, cy, range, scale);
+  drawZoneOnMap(parkZone, '#34d399', 12, cx, cy, range, scale);
+  drawZoneOnMap(airportZone, '#fde047', 16, cx, cy, range, scale);
+  drawZoneOnMap(baseZone, '#fb923c', 13, cx, cy, range, scale);
+
   mmCtx.save(); mmCtx.translate(cx, cy); mmCtx.rotate(-player.yaw); mmCtx.fillStyle = '#60b4ff';
   mmCtx.beginPath(); mmCtx.moveTo(0, -8); mmCtx.lineTo(-5, 5); mmCtx.lineTo(0, 2); mmCtx.lineTo(5, 5); mmCtx.closePath(); mmCtx.fill(); mmCtx.restore();
   for (const e of enemies) {
@@ -1031,7 +1040,7 @@ function drawMinimap() {
     if (d < range) {
       const rel = Math.atan2(dx, dz) - player.yaw;
       mmCtx.fillStyle = e.role === 'flanker' ? '#f97316' : '#ef4444';
-      mmCtx.beginPath(); mmCtx.arc(cx + Math.sin(rel) * d * scale, cy + Math.cos(rel) * d * scale, 3.5, 0, Math.PI * 2); mmCtx.fill();
+      mmCtx.beginPath(); mmCtx.arc(cx + Math.sin(rel) * d * scale, cy + Math.cos(rel) * d * scale, 3.2, 0, Math.PI * 2); mmCtx.fill();
     }
   }
 }
@@ -1049,14 +1058,16 @@ function animate() {
 
 function startGame() {
   initAudio(); $('startOverlay').classList.add('hidden'); $('gameOverOverlay').classList.add('hidden');
-  score = 0; kills = 0; wave = 1; player.health = 100; player.pos.set(0, 1.75, 0); player.yaw = 0; player.pitch = 0;
-  player.maxAmmo = 30; player.ammo = 30; player.damage = 26; player.dmgLevel = 1; player.reloading = false;
+  score = 0; kills = 0; wave = 1; player.health = 100;
+  player.pos.set(0, 1.75, -2); player.yaw = 0; player.pitch = 0;
+  player.maxAmmo = 30; player.ammo = 30; player.damage = 28; player.dmgLevel = 1; player.reloading = false;
   setADS(false); toggleShop(false); updateHUD(); updateModelStatus(); updateGunStatus();
   enemies.forEach(e => scene.remove(e.group)); enemies.length = 0;
+  enemyBullets.forEach(b => scene.remove(b)); enemyBullets.length = 0;
   gameRunning = true; isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || innerWidth < 800;
   if (isMobile) $('mobileControls').classList.add('on');
   if (!isMobile) renderer.domElement.requestPointerLock();
-  for (let i = 0; i < 5; i++) setTimeout(() => { if (gameRunning) spawnEnemy(); }, i * 650);
+  for (let i = 0; i < 5; i++) setTimeout(() => { if (gameRunning) spawnEnemy(); }, i * 700);
 }
 function endGame() {
   gameRunning = false; setADS(false); toggleShop(false); toggleTuner(false);

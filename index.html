@@ -24,11 +24,14 @@ canvas{display:block}
 .hud-panel{position:absolute;padding:8px 13px;background:rgba(10,18,30,.78);border:1px solid rgba(255,255,255,.15);border-radius:11px;color:#fff;font-size:12px;display:flex;align-items:center;gap:8px;direction:ltr;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.35)}
 #healthPanel{left:12px;top:calc(12px + env(safe-area-inset-top))}
 #scorePanel{right:12px;top:calc(12px + env(safe-area-inset-top))}
+.debug-only{display:none}
+body.debug-mode .debug-only{display:flex}
 #modelPanel{left:12px;top:calc(64px + env(safe-area-inset-top))}
 #gunPanel{left:12px;top:calc(104px + env(safe-area-inset-top))}
 #heliPanel{left:12px;top:calc(144px + env(safe-area-inset-top))}
 #tunerToggleBtn{left:12px;top:calc(184px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;border-color:rgba(96,180,255,.35);color:#7cc4ff;font-weight:700}
 #tunerToggleBtn:hover{background:rgba(24,42,70,.9)}
+#fsBtn{right:12px;bottom:calc(18px + env(safe-area-inset-bottom));left:auto;top:auto;pointer-events:auto;cursor:pointer;color:#bae6fd;font-weight:700;padding:6px 10px;font-size:11px}
 #zoneBanner{left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);color:#93c5fd;font-weight:700;display:none;gap:10px}
 #zoneBanner.on{display:flex}
 #zoneBanner.park{color:#cbd5e1;border-color:rgba(148,163,184,.45)}
@@ -89,16 +92,23 @@ canvas{display:block}
 .cod-btn svg{width:19px;height:19px;stroke-width:2.1}
 .cod-btn span{font-size:8.5px;font-weight:800;letter-spacing:.3px;opacity:.9}
 .cod-btn:active{transform:scale(.92)}
-#fireBtn{bottom:calc(28px + env(safe-area-inset-bottom));right:24px;width:82px;height:82px;background:linear-gradient(135deg,rgba(239,68,68,.92),rgba(185,28,28,.92));border-color:rgba(254,202,202,.75)}
-#fireBtn svg{width:32px;height:32px}
-#adsBtn{bottom:calc(124px + env(safe-area-inset-bottom));right:24px;width:54px;height:54px;border-color:rgba(125,211,252,.45);color:#bae6fd}
+#fireBtn{bottom:calc(28px + env(safe-area-inset-bottom));right:24px;width:88px;height:88px;background:linear-gradient(135deg,rgba(239,68,68,.92),rgba(185,28,28,.92));border-color:rgba(254,202,202,.75)}
+#fireBtn svg{width:34px;height:34px}
+#adsBtn{bottom:calc(134px + env(safe-area-inset-bottom));right:36px;width:54px;height:54px;border-color:rgba(125,211,252,.45);color:#bae6fd}
 #adsBtn.active{background:rgba(37,99,235,.92);color:#fff;border-color:#93c5fd}
-#reloadBtn{bottom:calc(30px + env(safe-area-inset-bottom));right:118px;width:50px;height:50px}
-#crouchBtn{bottom:calc(88px + env(safe-area-inset-bottom));right:118px;width:52px;height:52px}
+#reloadBtn{bottom:calc(32px + env(safe-area-inset-bottom));right:126px;width:50px;height:50px}
+#crouchBtn{bottom:calc(92px + env(safe-area-inset-bottom));right:126px;width:52px;height:52px}
 #crouchBtn.active{background:rgba(234,88,12,.92);border-color:#fed7aa;color:#fff}
-#jumpBtn{bottom:calc(148px + env(safe-area-inset-bottom));right:118px;width:52px;height:52px}
-#shopBtnMobile{bottom:calc(188px + env(safe-area-inset-bottom));right:26px;width:52px;height:52px;background:rgba(2,132,199,.9);border-color:rgba(125,211,252,.7);display:none}
+#jumpBtn{bottom:calc(154px + env(safe-area-inset-bottom));right:126px;width:52px;height:52px}
+#shopBtnMobile{bottom:calc(196px + env(safe-area-inset-bottom));right:36px;width:52px;height:52px;background:rgba(2,132,199,.9);border-color:rgba(125,211,252,.7);display:none}
 #shopBtnMobile.on{display:flex}
+
+@media (orientation: landscape) and (max-height: 540px){
+  #modelPanel,#gunPanel,#heliPanel{display:none!important}
+  body.debug-mode #tunerToggleBtn{left:auto;right:124px;top:calc(12px + env(safe-area-inset-top));padding:6px 10px;font-size:11px}
+  #joystickBase{bottom:calc(20px + env(safe-area-inset-bottom));left:22px}
+  #fsBtn{display:none}
+}
 @media(max-width:768px){.game-title{font-size:21px}.controls-info{grid-template-columns:1fr}#minimap{width:84px;height:84px}}
 </style>
 </head>
@@ -111,10 +121,11 @@ canvas{display:block}
   <div class="hud-panel" id="zoneBanner">GUN SHOP — Safe Zone (E)</div>
   <div class="hud-panel" id="healthPanel"><span class="hud-label">HP</span><span class="hud-val" id="healthVal">100</span><div id="healthBarWrap"><div id="healthBar"></div></div></div>
   <div class="hud-panel" id="scorePanel"><span class="hud-label">SCORE</span><span class="hud-val" id="scoreVal">0</span><span class="hud-label" style="margin-left:6px">WAVE</span><span class="hud-val" id="waveVal">1</span></div>
-  <div class="hud-panel" id="modelPanel"><span class="hud-label" id="modelStatus">Robot: fallback</span></div>
-  <div class="hud-panel" id="gunPanel"><span class="hud-label" id="gunStatus">Gun: loading</span></div>
-  <div class="hud-panel" id="heliPanel"><span class="hud-label" id="heliStatus">Heli: loading</span></div>
-  <button class="hud-panel" id="tunerToggleBtn" type="button">Gun Tuner (F2)</button>
+  <div class="hud-panel debug-only" id="modelPanel"><span class="hud-label" id="modelStatus">Robot: fallback</span></div>
+  <div class="hud-panel debug-only" id="gunPanel"><span class="hud-label" id="gunStatus">Gun: loading</span></div>
+  <div class="hud-panel debug-only" id="heliPanel"><span class="hud-label" id="heliStatus">Heli: loading</span></div>
+  <button class="hud-panel debug-only" id="tunerToggleBtn" type="button">Gun Tuner (F2)</button>
+  <button class="hud-panel" id="fsBtn" type="button">افقی / تمام‌صفحه</button>
   <div class="hud-panel" id="ammoPanel"><span class="hud-label">AMMO</span><span class="hud-val" id="ammoVal">30 / 30</span><span class="hud-label" id="reloadHint" style="color:#fbbf24;display:none">RELOAD</span></div>
   <canvas id="minimap" width="208" height="208"></canvas>
 </div>
@@ -162,7 +173,7 @@ canvas{display:block}
   <div class="cod-btn" id="fireBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></div>
   <div class="cod-btn" id="adsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ADS</span></div>
   <div class="cod-btn" id="reloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>R</span></div>
-  <div class="cod-btn" id="crouchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="5" r="2"/><path d="M6 13l4-1 3 4 5 1"/><path d="M8 20l2-4 3 4"/></svg><span>CROUCH</span></div>
+  <div class="cod-btn" id="crouchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="13" cy="6" r="2"/><path d="M7 14l4-1 3 4 4 1"/><path d="M8 19l3-3 2 3"/><line x1="5" y1="20" x2="19" y2="20"/></svg><span>CROUCH</span></div>
   <div class="cod-btn" id="jumpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"/><line x1="6" y1="20" x2="18" y2="20"/></svg><span>JUMP</span></div>
   <div class="cod-btn" id="shopBtnMobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>SHOP</span></div>
 </div>
@@ -191,6 +202,8 @@ canvas{display:block}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
+if (new URLSearchParams(location.search).get('debug') === '1') document.body.classList.add('debug-mode');
+
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x4b3d37);
 scene.fog = new THREE.FogExp2(0x4b3d37, 0.0044);
@@ -390,12 +403,11 @@ function createGunShop() {
 }
 createGunShop();
 
-// COD-style Warzone Plaza (less artificial bright green, more concrete & tactical cover)
 const parkZone = { x: -48, z: -34, w: 38, d: 34 };
 let fountainRing = null;
 function createPark() {
   const { x: cx, z: cz, w, d } = parkZone;
-  const turfMat = new THREE.MeshLambertMaterial({ color: 0x3b4a3f }); // muted tactical turf
+  const turfMat = new THREE.MeshLambertMaterial({ color: 0x3b4a3f });
   const pathMat = new THREE.MeshLambertMaterial({ color: 0x64748b });
   const curbMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
   const concreteMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
@@ -431,14 +443,12 @@ function createPark() {
   fountainRing.rotation.x = Math.PI / 2; fountainRing.position.set(cx, 2.4, cz - 1.0); scene.add(fountainRing);
   obstacles.push({ x: cx, z: cz - 1.0, halfW: 4.5, halfD: 4.5 });
 
-  // Tactical concrete cover barriers (COD style)
   [[-9.5, -1.0, Math.PI/2], [9.5, -1.0, -Math.PI/2], [-9.5, 8.5, 0.2], [9.5, 8.5, -0.2]].forEach(([dx, dz, rotY]) => {
     const barrier = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.25, 0.85), concreteMat);
     barrier.position.set(cx + dx, 0.68, cz + dz); barrier.rotation.y = rotY; barrier.castShadow = true; scene.add(barrier);
     obstacles.push({ x: cx + dx, z: cz + dz, halfW: 1.6, halfD: 0.75 });
   });
 
-  // Only 2 restrained tactical trees instead of clutter
   [[-15, -12, 1.05], [15, 11, 1.0]].forEach(([dx, dz, sc]) => {
     const g = new THREE.Group();
     const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * sc, 0.4 * sc, 3.5 * sc, 8), trunkMat); tr.position.y = 1.75 * sc; g.add(tr);
@@ -450,18 +460,10 @@ function createPark() {
 createPark();
 
 const airportZone = { x: 115, z: -20, w: 96, d: 130 };
-let heliStatus = 'Fallback';
-let heliRotor = null;
-let heliMixer = null;
-let fallbackRotor = null;
-
-function updateHeliStatus() {
-  const el = document.getElementById('heliStatus');
-  if (el) el.textContent = 'Heli: ' + heliStatus;
-}
+let heliStatus = 'Fallback', heliRotor = null, heliMixer = null, fallbackRotor = null;
+function updateHeliStatus() { const el = document.getElementById('heliStatus'); if (el) el.textContent = 'Heli: ' + heliStatus; }
 
 const gltfLoader = typeof THREE.GLTFLoader === 'function' ? new THREE.GLTFLoader() : null;
-
 async function fetchGlbChain(urls) {
   if (!gltfLoader) return null;
   for (const url of urls) {
@@ -488,7 +490,6 @@ function createAirport() {
 
   const pad = new THREE.Mesh(new THREE.PlaneGeometry(w, d), tarmac);
   pad.rotation.x = -Math.PI / 2; pad.position.set(cx, 0.04, cz); pad.receiveShadow = true; scene.add(pad);
-
   const runway = new THREE.Mesh(new THREE.PlaneGeometry(24, d - 12), runwayMat);
   runway.rotation.x = -Math.PI / 2; runway.position.set(cx + 12, 0.06, cz); runway.receiveShadow = true; scene.add(runway);
 
@@ -523,23 +524,20 @@ function createAirport() {
   fallbackRotor.position.set(0, 3.35, 0); fallbackHeli.add(fallbackRotor);
   airportHeliGroup.add(fallbackHeli);
 
-  heliStatus = 'Loading...';
-  updateHeliStatus();
+  heliStatus = 'Loading...'; updateHeliStatus();
   fetchGlbChain([
     'https://worldwide2037.github.io/worldwar-shop/helicopter-9d1986.glb',
     'https://raw.githubusercontent.com/Worldwide2037/worldwar-shop/main/helicopter-9d1986.glb',
     'https://github.com/Worldwide2037/worldwar-shop/raw/refs/heads/main/helicopter-9d1986.glb'
   ]).then(gltf => {
     if (!gltf || !gltf.scene) { heliStatus = 'Fallback'; updateHeliStatus(); return; }
-    airportHeliGroup.remove(fallbackHeli);
-    fallbackRotor = null;
+    airportHeliGroup.remove(fallbackHeli); fallbackRotor = null;
     const model = gltf.scene;
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
     model.scale.multiplyScalar(11.5 / maxDim);
-    box.setFromObject(model);
-    model.position.y -= box.min.y;
+    box.setFromObject(model); model.position.y -= box.min.y;
     model.traverse(o => {
       if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
       const n = (o.name || '').toLowerCase();
@@ -550,8 +548,7 @@ function createAirport() {
       heliMixer = new THREE.AnimationMixer(model);
       gltf.animations.forEach(clip => heliMixer.clipAction(clip).play());
     }
-    heliStatus = 'GLB Loaded';
-    updateHeliStatus();
+    heliStatus = 'GLB Loaded'; updateHeliStatus();
   });
 }
 createAirport();
@@ -671,7 +668,7 @@ for (let i = -4; i <= 4; i++) {
 }
 
 let gunModelStatus = "Loading...";
-const gunTune = { px: 0.02, py: -0.02, pz: -0.06, rx: 0, ry: 90, rz: 0, sc: 1.08 };
+const gunTune = { px: 0.02, py: 0.02, pz: -0.06, rx: 0, ry: 90, rz: 0, sc: 1.12 };
 function updateGunStatus() { const el = document.getElementById("gunStatus"); if (el) el.textContent = "Gun: " + gunModelStatus; }
 function updateModelStatus() { const el = document.getElementById("modelStatus"); if (el) el.textContent = "Robot: Fallback"; }
 
@@ -684,8 +681,8 @@ const player = {
 };
 
 const gunGroup = new THREE.Group();
-gunGroup.position.set(0.38, -0.34, -0.76);
-gunGroup.rotation.set(0.03, -0.05, 0.01);
+gunGroup.position.set(0.36, -0.29, -0.74);
+gunGroup.rotation.set(0.01, -0.03, 0.0);
 camera.add(gunGroup);
 scene.add(camera);
 
@@ -733,13 +730,12 @@ fetchGlbChain([
   const box = new THREE.Box3().setFromObject(gun);
   const size = box.getSize(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  gun.userData.baseScale = 0.74 / maxDim;
+  gun.userData.baseScale = 0.76 / maxDim;
   gun.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
   loadedAkModel = gun;
   akHolder.add(gun);
   applyGunTune();
-  gunModelStatus = 'GLB Loaded';
-  updateGunStatus();
+  gunModelStatus = 'GLB Loaded'; updateGunStatus();
 });
 
 const muzzleLight = new THREE.PointLight(0xffb47a, 0, 10); muzzleLight.position.set(0, 0.05, -1.0); gunGroup.add(muzzleLight);
@@ -940,6 +936,17 @@ $('buyMag').addEventListener('click', () => { if (score < 100) return; score -= 
 $('shopCloseBtn').addEventListener('click', () => toggleShop(false));
 $('shopBtnMobile').addEventListener('click', () => toggleShop());
 
+$('fsBtn').addEventListener('click', async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (_) {}
+});
+
 function damagePlayer(amount) {
   if (!gameRunning || inSafeZone) return;
   player.health -= amount; updateHUD(); cameraShake = 0.14;
@@ -996,7 +1003,7 @@ function setupTuner() {
   bind('s_rx', 'rx', 'v_rx'); bind('s_ry', 'ry', 'v_ry'); bind('s_rz', 'rz', 'v_rz'); bind('s_sc', 'sc', 'v_sc');
   $('tunerToggleBtn').addEventListener('click', () => toggleTuner());
   $('tunerResetBtn').addEventListener('click', () => {
-    Object.assign(gunTune, { px: 0.02, py: -0.02, pz: -0.06, rx: 0, ry: 90, rz: 0, sc: 1.08 });
+    Object.assign(gunTune, { px: 0.02, py: 0.02, pz: -0.06, rx: 0, ry: 90, rz: 0, sc: 1.12 });
     syncTunerInputs(); applyGunTune();
     $('tunerCopyMsg').textContent = 'Reset'; setTimeout(() => $('tunerCopyMsg').textContent = '', 900);
   });
@@ -1012,7 +1019,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Space' && gameRunning) { e.preventDefault(); tryJump(); }
   if (e.code === 'KeyC' || e.code === 'ControlLeft') setCrouch(true);
   if (e.code === 'KeyR') reload();
-  if (e.code === 'F2') { e.preventDefault(); toggleTuner(); }
+  if (e.code === 'F2') { e.preventDefault(); document.body.classList.toggle('debug-mode'); toggleTuner(); }
   if (e.code === 'KeyE' && gameRunning) toggleShop();
   if (e.code === 'Escape' && $('shopModal').classList.contains('open')) toggleShop(false);
 });
@@ -1033,7 +1040,7 @@ document.addEventListener('mousemove', e => {
   player.pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, player.pitch - e.movementY * sens));
 });
 document.addEventListener('mousedown', e => {
-  if (e.target.closest('#gunTuner') || e.target.closest('#tunerToggleBtn') || e.target.closest('#shopModal')) return;
+  if (e.target.closest('#gunTuner') || e.target.closest('#tunerToggleBtn') || e.target.closest('#shopModal') || e.target.closest('#fsBtn')) return;
   if (e.button === 0) { mouseDown = true; if (pointerLocked) shoot(); }
   if (e.button === 2 && gameRunning && !isMobile) setADS(true);
 });
@@ -1056,7 +1063,7 @@ function setupMobile() {
   document.addEventListener('touchstart', e => {
     if (!gameRunning) return;
     for (const t of e.changedTouches) {
-      if (t.target.closest('#joystickBase') || t.target.closest('.cod-btn') || t.target.closest('#shopModal')) continue;
+      if (t.target.closest('#joystickBase') || t.target.closest('.cod-btn') || t.target.closest('#shopModal') || t.target.closest('#fsBtn')) continue;
       if (lookTouchId === null) { lookTouchId = t.identifier; lookLastX = t.clientX; lookLastY = t.clientY; }
     }
   }, { passive: false });
@@ -1130,17 +1137,17 @@ function updatePlayer(dt) {
   camera.rotation.y = player.yaw; camera.rotation.x = player.pitch;
 
   if (gunRecoil > 0) gunRecoil = Math.max(0, gunRecoil - dt * 0.9);
-  const bobX = Math.cos(player.walkPhase) * 0.022 * player.moveBlend * (1 - player.adsBlend * 0.75);
-  const bobY = Math.abs(Math.sin(player.walkPhase)) * 0.024 * player.moveBlend * (1 - player.adsBlend * 0.75);
+  const bobX = Math.cos(player.walkPhase) * 0.02 * player.moveBlend * (1 - player.adsBlend * 0.75);
+  const bobY = Math.abs(Math.sin(player.walkPhase)) * 0.022 * player.moveBlend * (1 - player.adsBlend * 0.75);
   gunGroup.position.set(
-    THREE.MathUtils.lerp(player.crouching ? 0.33 : 0.38, 0.0, player.adsBlend) + bobX,
-    THREE.MathUtils.lerp(player.crouching ? -0.28 : -0.34, -0.20, player.adsBlend) - bobY,
-    THREE.MathUtils.lerp(-0.76, -0.64, player.adsBlend) + gunRecoil
+    THREE.MathUtils.lerp(player.crouching ? 0.31 : 0.36, 0.0, player.adsBlend) + bobX,
+    THREE.MathUtils.lerp(player.crouching ? -0.24 : -0.29, -0.18, player.adsBlend) - bobY,
+    THREE.MathUtils.lerp(-0.74, -0.63, player.adsBlend) + gunRecoil
   );
   gunGroup.rotation.set(
-    THREE.MathUtils.lerp(0.03, 0, player.adsBlend) + gunRecoil * 0.65,
-    THREE.MathUtils.lerp(-0.05, 0, player.adsBlend),
-    THREE.MathUtils.lerp(0.01, 0, player.adsBlend) + Math.cos(player.walkPhase) * 0.035 * player.moveBlend
+    THREE.MathUtils.lerp(0.01, 0, player.adsBlend) + gunRecoil * 0.65,
+    THREE.MathUtils.lerp(-0.03, 0, player.adsBlend),
+    THREE.MathUtils.lerp(0.0, 0, player.adsBlend) + Math.cos(player.walkPhase) * 0.03 * player.moveBlend
   );
   if (muzzleLight.intensity > 0) muzzleLight.intensity *= (1 - dt * 22);
   if (gunSmokeAlpha > 0) { gunSmokeAlpha = Math.max(0, gunSmokeAlpha - dt * 2.4); muzzleSmoke.material.opacity = gunSmokeAlpha; }

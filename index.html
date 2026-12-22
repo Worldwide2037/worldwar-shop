@@ -7,40 +7,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#3a2d28}
+html,body{width:100%;height:100%;overflow:hidden;background:#2b2320}
 canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
-#crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;transition:transform .14s ease,opacity .14s ease}
-#crosshair .ring{position:absolute;inset:0;border:2px solid rgba(255,255,255,.75);border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,.5)}
+#crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;transition:transform .12s ease,opacity .12s ease}
+#crosshair .ring{position:absolute;inset:0;border:1.8px solid rgba(255,255,255,.72);border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,.5)}
 #crosshair .dot{position:absolute;top:50%;left:50%;width:4px;height:4px;background:#ff3b3b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px #ff3b3b}
 #crosshair::before,#crosshair::after{content:'';position:absolute;background:rgba(255,255,255,.9)}
 #crosshair::before{top:50%;left:-6px;right:-6px;height:1.5px;transform:translateY(-50%)}
 #crosshair::after{left:50%;top:-6px;bottom:-6px;width:1.5px;transform:translateX(-50%)}
-#crosshair.fire{transform:translate(-50%,-50%) scale(1.35)}
-#crosshair.ads{transform:translate(-50%,-50%) scale(.58);opacity:.95}
-#crosshair.ads .ring{border-color:rgba(124,196,255,.9)}
-#adsVignette{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .18s ease;background:radial-gradient(circle,transparent 52%,rgba(4,12,24,.58) 100%)}
+#crosshair.fire{transform:translate(-50%,-50%) scale(1.32)}
+#crosshair.ads{transform:translate(-50%,-50%) scale(.55);opacity:.95}
+#crosshair.ads .ring{border-color:rgba(124,196,255,.95)}
+#adsVignette{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .16s ease;background:radial-gradient(circle,transparent 50%,rgba(4,12,24,.62) 100%)}
 #adsVignette.on{opacity:1}
-.hud-panel{position:absolute;padding:9px 14px;background:rgba(10,18,30,.78);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;font-size:12px;display:flex;align-items:center;gap:8px;direction:ltr;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.hud-panel{position:absolute;padding:8px 13px;background:rgba(10,18,30,.78);border:1px solid rgba(255,255,255,.15);border-radius:11px;color:#fff;font-size:12px;display:flex;align-items:center;gap:8px;direction:ltr;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.35)}
 #healthPanel{left:12px;top:calc(12px + env(safe-area-inset-top))}
 #scorePanel{right:12px;top:calc(12px + env(safe-area-inset-top))}
-#modelPanel{left:12px;top:calc(66px + env(safe-area-inset-top))}
-#gunPanel{left:12px;top:calc(108px + env(safe-area-inset-top))}
-#heliPanel{left:12px;top:calc(150px + env(safe-area-inset-top))}
-#tunerToggleBtn{left:12px;top:calc(192px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;border-color:rgba(96,180,255,.35);color:#7cc4ff;font-weight:700}
+#modelPanel{left:12px;top:calc(64px + env(safe-area-inset-top))}
+#gunPanel{left:12px;top:calc(104px + env(safe-area-inset-top))}
+#heliPanel{left:12px;top:calc(144px + env(safe-area-inset-top))}
+#tunerToggleBtn{left:12px;top:calc(184px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;border-color:rgba(96,180,255,.35);color:#7cc4ff;font-weight:700}
 #tunerToggleBtn:hover{background:rgba(24,42,70,.9)}
 #zoneBanner{left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);color:#93c5fd;font-weight:700;display:none;gap:10px}
 #zoneBanner.on{display:flex}
-#zoneBanner.park{color:#6ee7b7;border-color:rgba(52,211,153,.45)}
+#zoneBanner.park{color:#cbd5e1;border-color:rgba(148,163,184,.45)}
 #zoneBanner.airport{color:#fde047;border-color:rgba(250,204,21,.45)}
 #zoneBanner.base{color:#fdba74;border-color:rgba(251,146,60,.45)}
 #ammoPanel{left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%)}
 .hud-label{color:#b8c8e0;font-size:10px;font-weight:600}
 .hud-val{font-weight:700;font-size:15px;color:#7cc4ff}
-#healthBarWrap{width:86px;height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+#healthBarWrap{width:84px;height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
 #healthBar{height:100%;width:100%;background:linear-gradient(90deg,#34d399,#22d3ee);transition:width .2s}
 #ammoVal.low{color:#ff6b6b}
-#minimap{position:absolute;right:12px;top:calc(66px + env(safe-area-inset-top));width:104px;height:104px;border-radius:12px;background:rgba(10,18,30,.75);border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#minimap{position:absolute;right:12px;top:calc(64px + env(safe-area-inset-top));width:102px;height:102px;border-radius:11px;background:rgba(10,18,30,.75);border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 16px rgba(0,0,0,.35)}
 
 #shopModal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);z-index:42;display:none;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:rgba(8,16,30,.94);border:1px solid rgba(56,189,248,.45);color:#e2ecfa;backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #shopModal.open{display:flex}
@@ -79,21 +79,25 @@ canvas{display:block}
 .stat-box{text-align:center;padding:12px 20px;background:rgba(17,29,54,.78);border:1px solid rgba(74,158,255,.2);border-radius:12px}
 .stat-box .stat-val{font-size:24px;font-weight:800;color:#60b4ff}
 .stat-box .stat-lbl{font-size:10.5px;color:#8fa3c4;margin-top:2px}
+
+/* COD-style Mobile HUD */
 #mobileControls{position:fixed;inset:0;z-index:20;display:none;pointer-events:none}
 #mobileControls.on{display:block}
-#joystickBase{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:24px;width:116px;height:116px;border-radius:50%;background:rgba(15,28,50,.55);border:1.5px solid rgba(96,180,255,.35);pointer-events:auto;touch-action:none;backdrop-filter:blur(4px)}
-#joystickKnob{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 0 20px rgba(59,130,246,.65);transform:translate(-50%,-50%);pointer-events:none}
-#fireBtn{position:absolute;bottom:calc(32px + env(safe-area-inset-bottom));right:28px;width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(29,78,216,.95));border:2px solid rgba(150,205,255,.7);box-shadow:0 0 26px rgba(59,130,246,.65);display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:auto;touch-action:none}
-#fireBtn svg{width:34px;height:34px}
-#fireBtn:active{transform:scale(.92)}
-#reloadBtn{position:absolute;bottom:calc(126px + env(safe-area-inset-bottom));right:34px;width:56px;height:56px;border-radius:50%;background:rgba(17,29,54,.85);border:1.5px solid rgba(96,180,255,.4);display:flex;align-items:center;justify-content:center;color:#7cc4ff;pointer-events:auto;touch-action:none}
-#reloadBtn svg{width:23px;height:23px}
-#adsBtn{position:absolute;bottom:calc(126px + env(safe-area-inset-bottom));right:102px;width:56px;height:56px;border-radius:50%;background:rgba(17,29,54,.85);border:1.5px solid rgba(96,180,255,.4);display:flex;align-items:center;justify-content:center;color:#7cc4ff;font-size:11px;font-weight:800;pointer-events:auto;touch-action:none}
-#adsBtn.active{background:rgba(37,99,235,.9);color:#fff;border-color:#93c5fd}
-#jumpBtn{position:absolute;bottom:calc(194px + env(safe-area-inset-bottom));right:102px;width:56px;height:56px;border-radius:50%;background:rgba(17,29,54,.85);border:1.5px solid rgba(96,180,255,.4);display:flex;align-items:center;justify-content:center;color:#e2e8f0;font-size:10px;font-weight:800;pointer-events:auto;touch-action:none}
-#crouchBtn{position:absolute;bottom:calc(32px + env(safe-area-inset-bottom));right:122px;width:54px;height:54px;border-radius:50%;background:rgba(17,29,54,.85);border:1.5px solid rgba(96,180,255,.4);display:flex;align-items:center;justify-content:center;color:#e2e8f0;font-size:9.5px;font-weight:800;pointer-events:auto;touch-action:none}
-#crouchBtn.active{background:rgba(234,88,12,.9);border-color:#fdba74;color:#fff}
-#shopBtnMobile{position:absolute;bottom:calc(194px + env(safe-area-inset-bottom));right:34px;width:56px;height:56px;border-radius:50%;background:rgba(2,132,199,.9);border:1.5px solid rgba(125,211,252,.7);display:none;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;pointer-events:auto;touch-action:none}
+#joystickBase{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));left:26px;width:118px;height:118px;border-radius:50%;background:rgba(10,18,30,.52);border:1.5px solid rgba(255,255,255,.24);pointer-events:auto;touch-action:none;backdrop-filter:blur(4px)}
+#joystickKnob{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:rgba(226,232,240,.85);box-shadow:0 0 14px rgba(0,0,0,.45);transform:translate(-50%,-50%);pointer-events:none}
+.cod-btn{position:absolute;border-radius:50%;background:rgba(10,18,30,.66);border:1.5px solid rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#f1f5f9;pointer-events:auto;touch-action:none;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cod-btn svg{width:19px;height:19px;stroke-width:2.1}
+.cod-btn span{font-size:8.5px;font-weight:800;letter-spacing:.3px;opacity:.9}
+.cod-btn:active{transform:scale(.92)}
+#fireBtn{bottom:calc(28px + env(safe-area-inset-bottom));right:24px;width:82px;height:82px;background:linear-gradient(135deg,rgba(239,68,68,.92),rgba(185,28,28,.92));border-color:rgba(254,202,202,.75)}
+#fireBtn svg{width:32px;height:32px}
+#adsBtn{bottom:calc(124px + env(safe-area-inset-bottom));right:24px;width:54px;height:54px;border-color:rgba(125,211,252,.45);color:#bae6fd}
+#adsBtn.active{background:rgba(37,99,235,.92);color:#fff;border-color:#93c5fd}
+#reloadBtn{bottom:calc(30px + env(safe-area-inset-bottom));right:118px;width:50px;height:50px}
+#crouchBtn{bottom:calc(88px + env(safe-area-inset-bottom));right:118px;width:52px;height:52px}
+#crouchBtn.active{background:rgba(234,88,12,.92);border-color:#fed7aa;color:#fff}
+#jumpBtn{bottom:calc(148px + env(safe-area-inset-bottom));right:118px;width:52px;height:52px}
+#shopBtnMobile{bottom:calc(188px + env(safe-area-inset-bottom));right:26px;width:52px;height:52px;background:rgba(2,132,199,.9);border-color:rgba(125,211,252,.7);display:none}
 #shopBtnMobile.on{display:flex}
 @media(max-width:768px){.game-title{font-size:21px}.controls-info{grid-template-columns:1fr}#minimap{width:84px;height:84px}}
 </style>
@@ -155,18 +159,18 @@ canvas{display:block}
 
 <div id="mobileControls">
   <div id="joystickBase"><div id="joystickKnob"></div></div>
-  <div id="fireBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/></svg></div>
-  <div id="reloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-  <div id="adsBtn">ADS</div>
-  <div id="jumpBtn">JUMP</div>
-  <div id="crouchBtn">CROUCH</div>
-  <div id="shopBtnMobile">SHOP</div>
+  <div class="cod-btn" id="fireBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></div>
+  <div class="cod-btn" id="adsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ADS</span></div>
+  <div class="cod-btn" id="reloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>R</span></div>
+  <div class="cod-btn" id="crouchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="5" r="2"/><path d="M6 13l4-1 3 4 5 1"/><path d="M8 20l2-4 3 4"/></svg><span>CROUCH</span></div>
+  <div class="cod-btn" id="jumpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"/><line x1="6" y1="20" x2="18" y2="20"/></svg><span>JUMP</span></div>
+  <div class="cod-btn" id="shopBtnMobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>SHOP</span></div>
 </div>
 
 <div class="overlay" id="startOverlay">
   <div class="game-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
   <div class="game-title">⚜️ WORLD WAR 2037 ⚜️</div>
-  <div class="game-subtitle">فروشگاه اسلحه امن در محل اسپاون، پارک بزرگ سرسبز، فرودگاه با هلیکوپتر GLB، پادگان نظامی، خیابان‌کشی منظم و ماشین‌های مدرن.</div>
+  <div class="game-subtitle">فروشگاه اسلحه امن در محل اسپاون، زون جنگی با سنگرهای بتنی، فرودگاه با هلیکوپتر GLB، پادگان نظامی، خیابان‌کشی منظم و AK-47 روان.</div>
   <button class="btn" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>شروع نبرد</button>
   <div class="controls-info">
     <div class="ctrl-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="4" y1="12" x2="8" y2="12"/></svg><div><b>دسکتاپ</b>WASD حرکت، Space پرش، C نشستن، E فروشگاه، R شارژ، F2 تنظیم</div></div>
@@ -188,8 +192,8 @@ canvas{display:block}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x5a463c);
-scene.fog = new THREE.FogExp2(0x5a463c, 0.0042);
+scene.background = new THREE.Color(0x4b3d37);
+scene.fog = new THREE.FogExp2(0x4b3d37, 0.0044);
 
 const camera = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 600);
 camera.rotation.order = 'YXZ';
@@ -227,7 +231,7 @@ fill.position.set(70, 50, 45);
 scene.add(fill);
 
 // War 2037 Sky Dome
-const skyGeo = new THREE.SphereGeometry(500, 28, 20);
+const skyGeo = new THREE.SphereGeometry(500, 24, 16);
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide,
   uniforms: {
@@ -241,7 +245,7 @@ const skyMat = new THREE.ShaderMaterial({
 });
 scene.add(new THREE.Mesh(skyGeo, skyMat));
 
-const sunSprite = new THREE.Mesh(new THREE.SphereGeometry(14, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff9b54 }));
+const sunSprite = new THREE.Mesh(new THREE.SphereGeometry(14, 14, 14), new THREE.MeshBasicMaterial({ color: 0xff9b54 }));
 sunSprite.position.set(-180, 95, -220);
 scene.add(sunSprite);
 
@@ -386,60 +390,59 @@ function createGunShop() {
 }
 createGunShop();
 
+// COD-style Warzone Plaza (less artificial bright green, more concrete & tactical cover)
 const parkZone = { x: -48, z: -34, w: 38, d: 34 };
 let fountainRing = null;
 function createPark() {
   const { x: cx, z: cz, w, d } = parkZone;
-  const grassMat = new THREE.MeshLambertMaterial({ color: 0x2f855a });
-  const pathMat = new THREE.MeshLambertMaterial({ color: 0x9ca3af });
-  const curbMat = new THREE.MeshLambertMaterial({ color: 0xd1d5db });
-  const woodMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
-  const ironMat = new THREE.MeshLambertMaterial({ color: 0x1f2937 });
-  const waterMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
-  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c4033 });
-  const leafMat1 = new THREE.MeshLambertMaterial({ color: 0x22c55e });
-  const leafMat2 = new THREE.MeshLambertMaterial({ color: 0x15803d });
+  const turfMat = new THREE.MeshLambertMaterial({ color: 0x3b4a3f }); // muted tactical turf
+  const pathMat = new THREE.MeshLambertMaterial({ color: 0x64748b });
+  const curbMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+  const concreteMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
+  const ironMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+  const waterMat = new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.65 });
+  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x3f3229 });
+  const leafMat = new THREE.MeshLambertMaterial({ color: 0x374c3e });
 
-  const lawn = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), grassMat);
+  const lawn = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), turfMat);
   lawn.position.set(cx, 0.06, cz); lawn.receiveShadow = true; scene.add(lawn);
 
-  const mainPath = new THREE.Mesh(new THREE.PlaneGeometry(5.6, d + 8), pathMat);
+  const mainPath = new THREE.Mesh(new THREE.PlaneGeometry(6.2, d + 8), pathMat);
   mainPath.rotation.x = -Math.PI / 2; mainPath.position.set(cx, 0.14, cz + 3.5); mainPath.receiveShadow = true; scene.add(mainPath);
 
   const pCanvas = document.createElement('canvas'); pCanvas.width = 512; pCanvas.height = 128;
   const pg = pCanvas.getContext('2d');
-  pg.fillStyle = '#064e3b'; pg.fillRect(0, 0, 512, 128);
-  pg.strokeStyle = '#34d399'; pg.lineWidth = 8; pg.strokeRect(8, 8, 496, 112);
-  pg.fillStyle = '#ecfdf5'; pg.font = '900 56px sans-serif'; pg.textAlign = 'center'; pg.textBaseline = 'middle';
-  pg.fillText('GRAND PARK', 256, 66);
+  pg.fillStyle = '#0f172a'; pg.fillRect(0, 0, 512, 128);
+  pg.strokeStyle = '#f59e0b'; pg.lineWidth = 8; pg.strokeRect(8, 8, 496, 112);
+  pg.fillStyle = '#f8fafc'; pg.font = '900 52px sans-serif'; pg.textAlign = 'center'; pg.textBaseline = 'middle';
+  pg.fillText('SECTOR 04', 256, 66);
   const archL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 4.8, 0.45), ironMat); archL.position.set(cx - 3.2, 2.4, cz + d/2); scene.add(archL);
   const archR = archL.clone(); archR.position.x = cx + 3.2; scene.add(archR);
   const archSign = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 1.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pCanvas) }));
   archSign.position.set(cx, 4.6, cz + d/2 + 0.25); scene.add(archSign);
 
-  const fountainBase = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.8, 0.72, 28), curbMat);
+  const fountainBase = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.7, 0.72, 24), curbMat);
   fountainBase.position.set(cx, 0.45, cz - 1.0); scene.add(fountainBase);
-  const water = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 0.14, 28), waterMat);
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(3.9, 3.9, 0.14, 24), waterMat);
   water.position.set(cx, 0.78, cz - 1.0); scene.add(water);
-  const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.85, 2.4, 16), curbMat);
-  spout.position.set(cx, 1.75, cz - 1.0); scene.add(spout);
-  fountainRing = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.08, 8, 24), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
-  fountainRing.rotation.x = Math.PI / 2; fountainRing.position.set(cx, 2.55, cz - 1.0); scene.add(fountainRing);
+  const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.85, 2.2, 14), curbMat);
+  spout.position.set(cx, 1.65, cz - 1.0); scene.add(spout);
+  fountainRing = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.08, 8, 20), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+  fountainRing.rotation.x = Math.PI / 2; fountainRing.position.set(cx, 2.4, cz - 1.0); scene.add(fountainRing);
   obstacles.push({ x: cx, z: cz - 1.0, halfW: 4.5, halfD: 4.5 });
 
-  [[-8.8, -1.0, Math.PI/2], [8.8, -1.0, -Math.PI/2], [-8.8, 8.5, 0.35], [8.8, 8.5, -0.35]].forEach(([dx, dz, rotY]) => {
-    const g = new THREE.Group();
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.15, 0.76), woodMat); seat.position.y = 0.6; g.add(seat);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.66, 0.12), woodMat); back.position.set(0, 1.0, -0.34); g.add(back);
-    g.position.set(cx + dx, 0.12, cz + dz); g.rotation.y = rotY; scene.add(g);
-    obstacles.push({ x: cx + dx, z: cz + dz, halfW: 1.4, halfD: 0.7 });
+  // Tactical concrete cover barriers (COD style)
+  [[-9.5, -1.0, Math.PI/2], [9.5, -1.0, -Math.PI/2], [-9.5, 8.5, 0.2], [9.5, 8.5, -0.2]].forEach(([dx, dz, rotY]) => {
+    const barrier = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.25, 0.85), concreteMat);
+    barrier.position.set(cx + dx, 0.68, cz + dz); barrier.rotation.y = rotY; barrier.castShadow = true; scene.add(barrier);
+    obstacles.push({ x: cx + dx, z: cz + dz, halfW: 1.6, halfD: 0.75 });
   });
 
-  [[-15, -12, 1.2], [15, -12, 1.1], [-15, 11, 1.05], [15, 11, 1.25], [-13, 1, 1.15], [13, 1, 1.0]].forEach(([dx, dz, sc]) => {
+  // Only 2 restrained tactical trees instead of clutter
+  [[-15, -12, 1.05], [15, 11, 1.0]].forEach(([dx, dz, sc]) => {
     const g = new THREE.Group();
-    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * sc, 0.42 * sc, 3.6 * sc, 8), trunkMat); tr.position.y = 1.8 * sc; g.add(tr);
-    const c1 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4 * sc, 1), leafMat1); c1.position.set(0, 4.8 * sc, 0); g.add(c1);
-    const c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7 * sc, 1), leafMat2); c2.position.set(1.0 * sc, 4.0 * sc, 0.6 * sc); g.add(c2);
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * sc, 0.4 * sc, 3.5 * sc, 8), trunkMat); tr.position.y = 1.75 * sc; g.add(tr);
+    const c1 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1 * sc, 1), leafMat); c1.position.set(0, 4.5 * sc, 0); g.add(c1);
     g.position.set(cx + dx, 0.12, cz + dz); scene.add(g);
     obstacles.push({ x: cx + dx, z: cz + dz, halfW: 0.8 * sc, halfD: 0.8 * sc });
   });
@@ -652,7 +655,7 @@ function createCar(x, z, rotY, color) {
   });
   const tireMat = new THREE.MeshLambertMaterial({ color: 0x0b0f17 });
   const rimMat = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
-  const tireGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.42, 16);
+  const tireGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.42, 14);
   const rimGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.44, 10);
   [[-1.14, -1.48], [1.14, -1.48], [-1.14, 1.48], [1.14, 1.48]].forEach(([wx, wz]) => {
     const t = new THREE.Mesh(tireGeo, tireMat); t.rotation.z = Math.PI / 2; t.position.set(wx, 0.48, wz); g.add(t);
@@ -668,21 +671,21 @@ for (let i = -4; i <= 4; i++) {
 }
 
 let gunModelStatus = "Loading...";
-const gunTune = { px: 0.04, py: -0.04, pz: -0.08, rx: 0, ry: 90, rz: 0, sc: 1.0 };
+const gunTune = { px: 0.02, py: -0.02, pz: -0.06, rx: 0, ry: 90, rz: 0, sc: 1.08 };
 function updateGunStatus() { const el = document.getElementById("gunStatus"); if (el) el.textContent = "Gun: " + gunModelStatus; }
 function updateModelStatus() { const el = document.getElementById("modelStatus"); if (el) el.textContent = "Robot: Fallback"; }
 
 const player = {
   pos: new THREE.Vector3(0, 1.75, -2), yaw: 0, pitch: 0,
   velY: 0, grounded: true, crouching: false, eyeHeight: 1.75,
-  health: 100, speed: 12.5,
+  health: 100, speed: 12.5, walkPhase: 0, moveBlend: 0,
   ammo: 30, maxAmmo: 30, damage: 28, dmgLevel: 1,
   reloading: false, reloadTime: 0, radius: 0.72, ads: false, adsBlend: 0
 };
 
 const gunGroup = new THREE.Group();
-gunGroup.position.set(0.42, -0.4, -0.82);
-gunGroup.rotation.set(0.02, -0.04, 0);
+gunGroup.position.set(0.38, -0.34, -0.76);
+gunGroup.rotation.set(0.03, -0.05, 0.01);
 camera.add(gunGroup);
 scene.add(camera);
 
@@ -730,7 +733,7 @@ fetchGlbChain([
   const box = new THREE.Box3().setFromObject(gun);
   const size = box.getSize(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  gun.userData.baseScale = 0.68 / maxDim;
+  gun.userData.baseScale = 0.74 / maxDim;
   gun.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
   loadedAkModel = gun;
   akHolder.add(gun);
@@ -833,7 +836,7 @@ class Enemy {
   }
   die() {
     this.dead = true; score += this.role === 'flanker' ? 35 : 25; kills++; updateHUD();
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 10; i++) {
       const p = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), new THREE.MeshBasicMaterial({ color: 0xffaa00 }));
       p.position.copy(this.group.position).add(new THREE.Vector3(0, 2.0, 0));
       p.userData.vel = new THREE.Vector3((Math.random() - 0.5) * 9, Math.random() * 7 + 2, (Math.random() - 0.5) * 9);
@@ -905,6 +908,7 @@ function playReloadSound() {
 let gameRunning = false, score = 0, kills = 0, wave = 1, shootCooldown = 0, cameraShake = 0, isMobile = false;
 let nearShop = false, inShop = false, nearPark = false, nearAirport = false, nearBase = false, inSafeZone = false;
 const raycaster = new THREE.Raycaster();
+const enemyGroups = [];
 const $ = id => document.getElementById(id);
 
 function updateHUD() {
@@ -949,11 +953,13 @@ function shoot() {
   if (!gameRunning || shootCooldown > 0 || player.reloading || $('shopModal').classList.contains('open')) return;
   if (player.ammo <= 0) { reload(); return; }
   shootCooldown = 0.12; player.ammo--; updateHUD();
-  muzzleLight.intensity = 5; muzzleSmoke.material.opacity = 0.55; gunSmokeAlpha = 0.55; gunRecoil = player.ads ? 0.045 : 0.08;
+  muzzleLight.intensity = 5; muzzleSmoke.material.opacity = 0.55; gunSmokeAlpha = 0.55; gunRecoil = player.ads ? 0.042 : 0.072;
   $('crosshair').classList.add('fire'); setTimeout(() => $('crosshair').classList.remove('fire'), 70);
   playShootSound();
   raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-  const hits = raycaster.intersectObjects(enemies.map(e => e.group), true);
+  enemyGroups.length = 0;
+  for (let i = 0; i < enemies.length; i++) enemyGroups.push(enemies[i].group);
+  const hits = raycaster.intersectObjects(enemyGroups, true);
   if (hits.length > 0) {
     let obj = hits[0].object; while (obj.parent && obj.parent !== scene) obj = obj.parent;
     if (obj.userData.enemy) { obj.userData.enemy.hit(player.ads ? player.damage + 8 : player.damage); playHitSound(); }
@@ -990,7 +996,7 @@ function setupTuner() {
   bind('s_rx', 'rx', 'v_rx'); bind('s_ry', 'ry', 'v_ry'); bind('s_rz', 'rz', 'v_rz'); bind('s_sc', 'sc', 'v_sc');
   $('tunerToggleBtn').addEventListener('click', () => toggleTuner());
   $('tunerResetBtn').addEventListener('click', () => {
-    Object.assign(gunTune, { px: 0.04, py: -0.04, pz: -0.08, rx: 0, ry: 90, rz: 0, sc: 1.0 });
+    Object.assign(gunTune, { px: 0.02, py: -0.02, pz: -0.06, rx: 0, ry: 90, rz: 0, sc: 1.08 });
     syncTunerInputs(); applyGunTune();
     $('tunerCopyMsg').textContent = 'Reset'; setTimeout(() => $('tunerCopyMsg').textContent = '', 900);
   });
@@ -1040,7 +1046,7 @@ function setupMobile() {
   jb.addEventListener('touchmove', e => {
     e.preventDefault();
     for (const t of e.changedTouches) if (t.identifier === joyId) {
-      const r = jb.getBoundingClientRect(), max = r.width / 2 - 24;
+      const r = jb.getBoundingClientRect(), max = r.width / 2 - 23;
       let dx = t.clientX - (r.left + r.width / 2), dy = t.clientY - (r.top + r.height / 2);
       const mag = Math.hypot(dx, dy); if (mag > max) { dx = dx / mag * max; dy = dy / mag * max; }
       joyDX = dx / max; joyDY = dy / max; jk.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
@@ -1050,7 +1056,7 @@ function setupMobile() {
   document.addEventListener('touchstart', e => {
     if (!gameRunning) return;
     for (const t of e.changedTouches) {
-      if (t.target.closest('#joystickBase') || t.target.closest('#fireBtn') || t.target.closest('#reloadBtn') || t.target.closest('#adsBtn') || t.target.closest('#jumpBtn') || t.target.closest('#crouchBtn') || t.target.closest('#shopBtnMobile') || t.target.closest('#shopModal')) continue;
+      if (t.target.closest('#joystickBase') || t.target.closest('.cod-btn') || t.target.closest('#shopModal')) continue;
       if (lookTouchId === null) { lookTouchId = t.identifier; lookLastX = t.clientX; lookLastY = t.clientY; }
     }
   }, { passive: false });
@@ -1084,6 +1090,10 @@ function updatePlayer(dt) {
   player.pos.z = Math.max(-WORLD + 4, Math.min(WORLD - 4, player.pos.z + (str * -sin - fwd * cos) * spd * dt));
   for (let pass = 0; pass < 2; pass++) for (const o of obstacles) resolveCircleAABB(player.pos, player.radius, o);
 
+  const moveTarget = (player.grounded && len > 0.08) ? (player.ads ? 0.35 : 1) : 0;
+  player.moveBlend += (moveTarget - player.moveBlend) * Math.min(1, dt * 10);
+  player.walkPhase += dt * (player.crouching ? 7.5 : 11.5) * (0.35 + player.moveBlend * 0.65);
+
   if (!player.grounded) {
     player.velY -= 19.6 * dt;
     player.pos.y += player.velY * dt;
@@ -1091,7 +1101,7 @@ function updatePlayer(dt) {
   }
   const targetEye = player.crouching ? 1.05 : 1.75;
   player.eyeHeight += (targetEye - player.eyeHeight) * Math.min(1, dt * 12);
-  if (player.grounded) player.pos.y = player.eyeHeight;
+  if (player.grounded) player.pos.y = player.eyeHeight + Math.sin(player.walkPhase * 2) * 0.045 * player.moveBlend;
 
   inShop = Math.abs(player.pos.x - gunShop.x) < gunShop.w / 2 && Math.abs(player.pos.z - gunShop.z) < gunShop.d / 2;
   nearShop = Math.abs(player.pos.x - gunShop.x) < gunShop.w / 2 + 4.5 && Math.abs(player.pos.z - gunShop.z) < gunShop.d / 2 + 5.5;
@@ -1106,7 +1116,7 @@ function updatePlayer(dt) {
   zb.classList.remove('park', 'airport', 'base');
   zb.classList.toggle('on', nearShop || nearPark || nearAirport || nearBase);
   if (nearShop) zb.textContent = inShop ? 'GUN SHOP — SAFE ZONE (E to Buy)' : 'GUN SHOP — Press E to Buy';
-  else if (nearPark) { zb.classList.add('park'); zb.textContent = 'GRAND PARK — Safe Heal Zone'; }
+  else if (nearPark) { zb.classList.add('park'); zb.textContent = 'SECTOR 04 — Safe Heal Zone'; }
   else if (nearAirport) { zb.classList.add('airport'); zb.textContent = 'AIRPORT — Runway Zone'; }
   else if (nearBase) { zb.classList.add('base'); zb.textContent = 'MILITARY BASE'; }
   $('shopBtnMobile').classList.toggle('on', isMobile && nearShop);
@@ -1120,12 +1130,18 @@ function updatePlayer(dt) {
   camera.rotation.y = player.yaw; camera.rotation.x = player.pitch;
 
   if (gunRecoil > 0) gunRecoil = Math.max(0, gunRecoil - dt * 0.9);
+  const bobX = Math.cos(player.walkPhase) * 0.022 * player.moveBlend * (1 - player.adsBlend * 0.75);
+  const bobY = Math.abs(Math.sin(player.walkPhase)) * 0.024 * player.moveBlend * (1 - player.adsBlend * 0.75);
   gunGroup.position.set(
-    THREE.MathUtils.lerp(player.crouching ? 0.34 : 0.42, 0.0, player.adsBlend),
-    THREE.MathUtils.lerp(player.crouching ? -0.32 : -0.4, -0.22, player.adsBlend) + Math.sin(performance.now() * 0.006) * 0.006,
-    THREE.MathUtils.lerp(-0.82, -0.68, player.adsBlend) + gunRecoil
+    THREE.MathUtils.lerp(player.crouching ? 0.33 : 0.38, 0.0, player.adsBlend) + bobX,
+    THREE.MathUtils.lerp(player.crouching ? -0.28 : -0.34, -0.20, player.adsBlend) - bobY,
+    THREE.MathUtils.lerp(-0.76, -0.64, player.adsBlend) + gunRecoil
   );
-  gunGroup.rotation.set(THREE.MathUtils.lerp(0.02, 0, player.adsBlend) + gunRecoil * 0.6, THREE.MathUtils.lerp(-0.04, 0, player.adsBlend), 0);
+  gunGroup.rotation.set(
+    THREE.MathUtils.lerp(0.03, 0, player.adsBlend) + gunRecoil * 0.65,
+    THREE.MathUtils.lerp(-0.05, 0, player.adsBlend),
+    THREE.MathUtils.lerp(0.01, 0, player.adsBlend) + Math.cos(player.walkPhase) * 0.035 * player.moveBlend
+  );
   if (muzzleLight.intensity > 0) muzzleLight.intensity *= (1 - dt * 22);
   if (gunSmokeAlpha > 0) { gunSmokeAlpha = Math.max(0, gunSmokeAlpha - dt * 2.4); muzzleSmoke.material.opacity = gunSmokeAlpha; }
   if (player.reloading) { player.reloadTime -= dt; if (player.reloadTime <= 0) { player.reloading = false; player.ammo = player.maxAmmo; updateHUD(); } }
@@ -1170,7 +1186,7 @@ function drawMinimap() {
   mmCtx.clearRect(0, 0, 208, 208); mmCtx.fillStyle = 'rgba(10,18,30,0.58)'; mmCtx.fillRect(0, 0, 208, 208);
   const cx = 104, cy = 104, range = 165, scale = 100 / range;
   drawZoneOnMap(gunShop, '#38bdf8', 9, cx, cy, range, scale);
-  drawZoneOnMap(parkZone, '#34d399', 12, cx, cy, range, scale);
+  drawZoneOnMap(parkZone, '#94a3b8', 12, cx, cy, range, scale);
   drawZoneOnMap(airportZone, '#fde047', 16, cx, cy, range, scale);
   drawZoneOnMap(baseZone, '#fb923c', 13, cx, cy, range, scale);
 
@@ -1197,7 +1213,7 @@ function animate() {
   else if (fallbackRotor) fallbackRotor.rotation.y += dt * 14;
   if (shootCooldown > 0) shootCooldown -= dt;
   if (gameRunning && !$('shopModal').classList.contains('open')) { updatePlayer(dt); updateEnemies(dt); updateBullets(dt); }
-  if (++frame % 2 === 0) drawMinimap();
+  if (++frame % 6 === 0) drawMinimap();
   renderer.render(scene, camera);
 }
 
